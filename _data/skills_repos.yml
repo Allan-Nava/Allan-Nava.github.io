@@ -193,6 +193,9 @@ skills:
     curated: true
     where: projects
     repos:
+    - name: whipbench
+      url: https://github.com/Allan-Nava/whipbench
+      pushed: '2026-11-30'
     - name: streamprobe-operator
       url: https://github.com/Allan-Nava/streamprobe-operator
       pushed: '2026-11-30'
@@ -214,9 +217,6 @@ skills:
     - name: latencyprobe
       url: https://github.com/Allan-Nava/latencyprobe
       pushed: '2026-10-10'
-    - name: whipbench
-      url: https://github.com/Allan-Nava/whipbench
-      pushed: '2026-10-05'
     - name: hlsdoctor
       url: https://github.com/HiWay-Media/hlsdoctor
       pushed: '2026-10-02'
@@ -543,6 +543,9 @@ skills:
     curated: true
     where: projects
     repos:
+    - name: whipbench
+      url: https://github.com/Allan-Nava/whipbench
+      pushed: '2026-11-30'
     - name: Docker-FFmpeg-Nvenc
       url: https://github.com/Allan-Nava/Docker-FFmpeg-Nvenc
       pushed: '2026-11-19'
@@ -552,9 +555,6 @@ skills:
     - name: latencyprobe
       url: https://github.com/Allan-Nava/latencyprobe
       pushed: '2026-10-10'
-    - name: whipbench
-      url: https://github.com/Allan-Nava/whipbench
-      pushed: '2026-10-05'
     - name: hlsdoctor
       url: https://github.com/HiWay-Media/hlsdoctor
       pushed: '2026-10-02'
