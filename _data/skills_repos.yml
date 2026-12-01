@@ -20,15 +20,15 @@ skills:
     curated: true
     where: projects
     repos:
+    - name: homebrew-tap
+      url: https://github.com/Allan-Nava/homebrew-tap
+      pushed: '2026-12-01'
     - name: kong-gateway
       url: https://github.com/HiWay-Media/kong-gateway
       pushed: '2026-11-23'
     - name: diskwarden
       url: https://github.com/Allan-Nava/diskwarden
       pushed: '2026-10-06'
-    - name: homebrew-tap
-      url: https://github.com/Allan-Nava/homebrew-tap
-      pushed: '2026-10-03'
     - name: ffmpeg-static-binaries
       url: https://github.com/Allan-Nava/ffmpeg-static-binaries
       pushed: '2026-09-20'
@@ -193,15 +193,15 @@ skills:
     curated: true
     where: projects
     repos:
+    - name: streamprobe-operator
+      url: https://github.com/Allan-Nava/streamprobe-operator
+      pushed: '2026-12-01'
+    - name: pqprobe
+      url: https://github.com/Allan-Nava/pqprobe
+      pushed: '2026-12-01'
     - name: whipbench
       url: https://github.com/Allan-Nava/whipbench
       pushed: '2026-11-30'
-    - name: streamprobe-operator
-      url: https://github.com/Allan-Nava/streamprobe-operator
-      pushed: '2026-11-30'
-    - name: pqprobe
-      url: https://github.com/Allan-Nava/pqprobe
-      pushed: '2026-11-27'
     - name: Go-DDD-Scaffold
       url: https://github.com/Allan-Nava/Go-DDD-Scaffold
       pushed: '2026-11-06'
@@ -375,7 +375,7 @@ skills:
     repos:
     - name: pqprobe
       url: https://github.com/Allan-Nava/pqprobe
-      pushed: '2026-11-27'
+      pushed: '2026-12-01'
     - name: checkfleet
       url: https://github.com/Allan-Nava/checkfleet
       pushed: '2026-10-21'
@@ -395,7 +395,7 @@ skills:
     repos:
     - name: streamprobe-operator
       url: https://github.com/Allan-Nava/streamprobe-operator
-      pushed: '2026-11-30'
+      pushed: '2026-12-01'
     - name: segcheck
       url: https://github.com/Allan-Nava/segcheck
       pushed: '2026-10-10'
@@ -415,7 +415,7 @@ skills:
     repos:
     - name: cragcast
       url: https://github.com/Allan-Nava/cragcast
-      pushed: '2026-11-30'
+      pushed: '2026-12-01'
     - name: keycloak-identity-provider-druid
       url: https://github.com/HiWay-Media/keycloak-identity-provider-druid
       pushed: '2026-11-23'
@@ -515,10 +515,10 @@ skills:
     repos:
     - name: streamprobe-operator
       url: https://github.com/Allan-Nava/streamprobe-operator
-      pushed: '2026-11-30'
+      pushed: '2026-12-01'
     - name: cragcast
       url: https://github.com/Allan-Nava/cragcast
-      pushed: '2026-11-30'
+      pushed: '2026-12-01'
   NATS JetStream:
     group: data
     curated: true
@@ -603,7 +603,7 @@ skills:
     repos:
     - name: cragcast
       url: https://github.com/Allan-Nava/cragcast
-      pushed: '2026-11-30'
+      pushed: '2026-12-01'
     - name: cragbook
       url: https://github.com/Allan-Nava/cragbook
       pushed: '2026-10-28'
@@ -617,7 +617,7 @@ skills:
     repos:
     - name: streamprobe-operator
       url: https://github.com/Allan-Nava/streamprobe-operator
-      pushed: '2026-11-30'
+      pushed: '2026-12-01'
     - name: checkfleet
       url: https://github.com/Allan-Nava/checkfleet
       pushed: '2026-10-21'
@@ -688,7 +688,7 @@ skills:
     repos:
     - name: pqprobe
       url: https://github.com/Allan-Nava/pqprobe
-      pushed: '2026-11-27'
+      pushed: '2026-12-01'
   Traefik:
     group: infrastructure
     curated: true
