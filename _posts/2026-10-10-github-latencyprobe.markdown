@@ -2,7 +2,7 @@
 title: "latencyprobe"
 layout: post
 date: 2026-10-10 18:52
-updated: 2026-10-10
+updated: 2026-12-02
 tag:
 - go
 - cdn
@@ -23,6 +23,6 @@ How does your live origin answer a low-latency HLS player? Blocking reloads, del
 
 - **Owner**: [Allan-Nava](https://github.com/Allan-Nava)
 - **Linguaggio**: Go
-- **Ultimo push**: 2026-10-10
+- **Ultimo push**: 2026-12-02
 
 [Repo su GitHub →](https://github.com/Allan-Nava/latencyprobe)

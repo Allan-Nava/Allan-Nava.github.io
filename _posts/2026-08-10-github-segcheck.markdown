@@ -2,7 +2,7 @@
 title: "segcheck"
 layout: post
 date: 2026-08-10 08:06
-updated: 2026-10-10
+updated: 2026-12-02
 tag:
 - go
 - abr
@@ -24,6 +24,6 @@ Check what your HLS/DASH segments actually contain — not just what the manifes
 - **Owner**: [Allan-Nava](https://github.com/Allan-Nava)
 - **Linguaggio**: Go
 - **Stars**: 2
-- **Ultimo push**: 2026-10-10
+- **Ultimo push**: 2026-12-02
 
 [Repo su GitHub →](https://github.com/Allan-Nava/segcheck)
