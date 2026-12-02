@@ -83,7 +83,7 @@ jobs:
             ruby scripts/indexnow.rb diff "$RUNNER_TEMP/old-sitemap.xml" _site/sitemap.xml > "$RUNNER_TEMP/indexnow-urls.txt"
           fi
       - name: Keep the IndexNow list
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: indexnow-urls
           path: ${{ runner.temp }}/indexnow-urls.txt
