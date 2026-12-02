@@ -28,7 +28,7 @@ jobs:
 
       - name: Setup Ruby
         # Stessa release pinnata e stessa versione degli altri workflow.
-        uses: ruby/setup-ruby@95ef2b042f9d7a56d8268cba8559e2842e2ad01b
+        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f
         with:
           ruby-version: '3.3'
           bundler-cache: true
