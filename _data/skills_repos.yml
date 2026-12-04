@@ -193,6 +193,9 @@ skills:
     curated: true
     where: projects
     repos:
+    - name: whipbench
+      url: https://github.com/Allan-Nava/whipbench
+      pushed: '2026-12-04'
     - name: streamprobe-operator
       url: https://github.com/Allan-Nava/streamprobe-operator
       pushed: '2026-12-02'
@@ -205,9 +208,6 @@ skills:
     - name: pqprobe
       url: https://github.com/Allan-Nava/pqprobe
       pushed: '2026-12-01'
-    - name: whipbench
-      url: https://github.com/Allan-Nava/whipbench
-      pushed: '2026-11-30'
     - name: Go-DDD-Scaffold
       url: https://github.com/Allan-Nava/Go-DDD-Scaffold
       pushed: '2026-11-06'
@@ -415,7 +415,7 @@ skills:
     repos:
     - name: cragcast
       url: https://github.com/Allan-Nava/cragcast
-      pushed: '2026-12-02'
+      pushed: '2026-12-03'
     - name: keycloak-identity-provider-druid
       url: https://github.com/HiWay-Media/keycloak-identity-provider-druid
       pushed: '2026-11-23'
@@ -513,11 +513,11 @@ skills:
     curated: true
     where: projects
     repos:
-    - name: streamprobe-operator
-      url: https://github.com/Allan-Nava/streamprobe-operator
-      pushed: '2026-12-02'
     - name: cragcast
       url: https://github.com/Allan-Nava/cragcast
+      pushed: '2026-12-03'
+    - name: streamprobe-operator
+      url: https://github.com/Allan-Nava/streamprobe-operator
       pushed: '2026-12-02'
   NATS JetStream:
     group: data
@@ -543,15 +543,15 @@ skills:
     curated: true
     where: projects
     repos:
+    - name: whipbench
+      url: https://github.com/Allan-Nava/whipbench
+      pushed: '2026-12-04'
     - name: segcheck
       url: https://github.com/Allan-Nava/segcheck
       pushed: '2026-12-02'
     - name: latencyprobe
       url: https://github.com/Allan-Nava/latencyprobe
       pushed: '2026-12-02'
-    - name: whipbench
-      url: https://github.com/Allan-Nava/whipbench
-      pushed: '2026-11-30'
     - name: Docker-FFmpeg-Nvenc
       url: https://github.com/Allan-Nava/Docker-FFmpeg-Nvenc
       pushed: '2026-11-19'
@@ -603,7 +603,7 @@ skills:
     repos:
     - name: cragcast
       url: https://github.com/Allan-Nava/cragcast
-      pushed: '2026-12-02'
+      pushed: '2026-12-03'
     - name: cragbook
       url: https://github.com/Allan-Nava/cragbook
       pushed: '2026-10-28'
