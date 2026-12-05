@@ -22,7 +22,7 @@ Dart / Flutter client for Nakama server.
 
 - **Owner**: [Allan-Nava](https://github.com/Allan-Nava)
 - **Linguaggio**: Dart
-- **Stars**: 126
+- **Stars**: 127
 - **Ultimo push**: 2026-09-20
 
 [Repo su GitHub →](https://github.com/Allan-Nava/nakama-flutter)
