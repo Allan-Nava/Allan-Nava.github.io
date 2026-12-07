@@ -196,6 +196,9 @@ skills:
     - name: streamprobe-operator
       url: https://github.com/Allan-Nava/streamprobe-operator
       pushed: '2026-12-07'
+    - name: nomad2k8s
+      url: https://github.com/Allan-Nava/nomad2k8s
+      pushed: '2026-12-07'
     - name: whipbench
       url: https://github.com/Allan-Nava/whipbench
       pushed: '2026-12-04'
@@ -516,6 +519,9 @@ skills:
     - name: streamprobe-operator
       url: https://github.com/Allan-Nava/streamprobe-operator
       pushed: '2026-12-07'
+    - name: nomad2k8s
+      url: https://github.com/Allan-Nava/nomad2k8s
+      pushed: '2026-12-07'
     - name: cragcast
       url: https://github.com/Allan-Nava/cragcast
       pushed: '2026-12-07'
@@ -532,6 +538,9 @@ skills:
     curated: true
     where: projects
     repos:
+    - name: nomad2k8s
+      url: https://github.com/Allan-Nava/nomad2k8s
+      pushed: '2026-12-07'
     - name: nomad-lens
       url: https://github.com/Allan-Nava/nomad-lens
       pushed: '2026-10-15'
