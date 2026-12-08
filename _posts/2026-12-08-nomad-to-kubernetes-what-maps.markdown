@@ -8,12 +8,14 @@ tag:
 - devops
 - go
 - migration
-image: ""
+image: "https://allan-nava.github.io/nomad2k8s/assets/og-card.png"
 headerImage: false
 description: "What a Nomad job becomes in Kubernetes, field by field, and the parts that have no equivalent — a canary, a Vault template, a constraint — from building nomad2k8s."
 category: blog
 author: allan
 ---
+
+<p align="center"><a href="https://allan-nava.github.io/nomad2k8s/"><img src="https://allan-nava.github.io/nomad2k8s/assets/logo.svg" alt="The nomad2k8s logo: a Nomad job, an arrow, a Kubernetes manifest" width="128" height="128"></a></p>
 
 At work I run our platforms on **Nomad**, with Consul, across three data centres. We tried
 Kubernetes on Talos a while ago and chose Nomad because it was simpler for our team, and I still
