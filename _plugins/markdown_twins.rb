@@ -28,10 +28,19 @@ module MarkdownTwins
     url.sub(/\.html\z/, '.md')
   end
 
+  # A {% raw %} block is text the post means literally — a Go template, a Helm value — so its
+  # content is set aside before Liquid is stripped and put back after. Unwrapping it in place
+  # let the {{ … }} cleanup below eat exactly what raw was there to protect.
+  RAW_MARK = "\u0000raw%d\u0000"
+
   def body(source, site, posts_by_slug)
     text = source.sub(FRONT_MATTER, '')
     text = text.gsub(/\{%-?\s*comment\s*-?%\}.*?\{%-?\s*endcomment\s*-?%\}/m, '')
-    text = text.gsub(/\{%-?\s*raw\s*-?%\}(.*?)\{%-?\s*endraw\s*-?%\}/m) { Regexp.last_match(1) }
+    kept = []
+    text = text.gsub(/\{%-?\s*raw\s*-?%\}(.*?)\{%-?\s*endraw\s*-?%\}/m) do
+      kept << Regexp.last_match(1)
+      format(RAW_MARK, kept.size - 1)
+    end
     text = text.gsub(/\{%-?\s*post_url\s+(\S+)\s*-?%\}/) do
       post = posts_by_slug[Regexp.last_match(1)]
       post ? "#{site.config['url']}#{post.url}" : ''
@@ -40,6 +49,7 @@ module MarkdownTwins
     text = text.gsub(/\{%.*?%\}/m, '').gsub(/\{\{.*?\}\}/m, '')
     text = text.gsub(/<!--.*?-->/m, '')
     text = text.gsub(FACADE) { "[Watch on YouTube](https://www.youtube.com/watch?v=#{Regexp.last_match(1)})" }
+    text = text.gsub(/\u0000raw(\d+)\u0000/) { kept[Regexp.last_match(1).to_i] }
     text.gsub(/\n{3,}/, "\n\n").strip
   end
 
