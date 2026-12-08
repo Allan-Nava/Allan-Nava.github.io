@@ -24,6 +24,8 @@
   urls: 8
 - name: latencyprobe
   urls: 1
+- name: nomad2k8s
+  urls: 1
 - name: pqprobe
   urls: 1
 - name: qrspi
