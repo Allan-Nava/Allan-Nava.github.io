@@ -22,7 +22,7 @@ skills:
     repos:
     - name: homebrew-tap
       url: https://github.com/Allan-Nava/homebrew-tap
-      pushed: '2026-12-02'
+      pushed: '2026-12-08'
     - name: kong-gateway
       url: https://github.com/HiWay-Media/kong-gateway
       pushed: '2026-11-23'
@@ -195,10 +195,13 @@ skills:
     repos:
     - name: streamprobe-operator
       url: https://github.com/Allan-Nava/streamprobe-operator
-      pushed: '2026-12-07'
+      pushed: '2026-12-08'
+    - name: pqprobe
+      url: https://github.com/Allan-Nava/pqprobe
+      pushed: '2026-12-08'
     - name: nomad2k8s
       url: https://github.com/Allan-Nava/nomad2k8s
-      pushed: '2026-12-07'
+      pushed: '2026-12-08'
     - name: whipbench
       url: https://github.com/Allan-Nava/whipbench
       pushed: '2026-12-04'
@@ -208,9 +211,6 @@ skills:
     - name: latencyprobe
       url: https://github.com/Allan-Nava/latencyprobe
       pushed: '2026-12-02'
-    - name: pqprobe
-      url: https://github.com/Allan-Nava/pqprobe
-      pushed: '2026-12-01'
     - name: Go-DDD-Scaffold
       url: https://github.com/Allan-Nava/Go-DDD-Scaffold
       pushed: '2026-11-06'
@@ -378,7 +378,7 @@ skills:
     repos:
     - name: pqprobe
       url: https://github.com/Allan-Nava/pqprobe
-      pushed: '2026-12-01'
+      pushed: '2026-12-08'
     - name: checkfleet
       url: https://github.com/Allan-Nava/checkfleet
       pushed: '2026-10-21'
@@ -398,7 +398,7 @@ skills:
     repos:
     - name: streamprobe-operator
       url: https://github.com/Allan-Nava/streamprobe-operator
-      pushed: '2026-12-07'
+      pushed: '2026-12-08'
     - name: segcheck
       url: https://github.com/Allan-Nava/segcheck
       pushed: '2026-12-02'
@@ -516,15 +516,15 @@ skills:
     curated: true
     where: projects
     repos:
+    - name: streamprobe-operator
+      url: https://github.com/Allan-Nava/streamprobe-operator
+      pushed: '2026-12-08'
+    - name: nomad2k8s
+      url: https://github.com/Allan-Nava/nomad2k8s
+      pushed: '2026-12-08'
     - name: cragcast
       url: https://github.com/Allan-Nava/cragcast
       pushed: '2026-12-08'
-    - name: streamprobe-operator
-      url: https://github.com/Allan-Nava/streamprobe-operator
-      pushed: '2026-12-07'
-    - name: nomad2k8s
-      url: https://github.com/Allan-Nava/nomad2k8s
-      pushed: '2026-12-07'
   NATS JetStream:
     group: data
     curated: true
@@ -540,7 +540,7 @@ skills:
     repos:
     - name: nomad2k8s
       url: https://github.com/Allan-Nava/nomad2k8s
-      pushed: '2026-12-07'
+      pushed: '2026-12-08'
     - name: nomad-lens
       url: https://github.com/Allan-Nava/nomad-lens
       pushed: '2026-10-15'
@@ -626,7 +626,7 @@ skills:
     repos:
     - name: streamprobe-operator
       url: https://github.com/Allan-Nava/streamprobe-operator
-      pushed: '2026-12-07'
+      pushed: '2026-12-08'
     - name: checkfleet
       url: https://github.com/Allan-Nava/checkfleet
       pushed: '2026-10-21'
@@ -697,7 +697,7 @@ skills:
     repos:
     - name: pqprobe
       url: https://github.com/Allan-Nava/pqprobe
-      pushed: '2026-12-01'
+      pushed: '2026-12-08'
   Traefik:
     group: infrastructure
     curated: true

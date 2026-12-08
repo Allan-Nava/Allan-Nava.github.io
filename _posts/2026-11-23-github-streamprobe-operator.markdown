@@ -2,7 +2,7 @@
 title: "streamprobe-operator"
 layout: post
 date: 2026-11-23 10:16
-updated: 2026-12-07
+updated: 2026-12-08
 tag:
 - go
 - controller-runtime
@@ -23,6 +23,6 @@ A Kubernetes operator that watches live HLS streams: is the playlist moving, and
 
 - **Owner**: [Allan-Nava](https://github.com/Allan-Nava)
 - **Linguaggio**: Go
-- **Ultimo push**: 2026-12-07
+- **Ultimo push**: 2026-12-08
 
 [Repo su GitHub →](https://github.com/Allan-Nava/streamprobe-operator)
