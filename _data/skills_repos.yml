@@ -418,7 +418,7 @@ skills:
     repos:
     - name: cragcast
       url: https://github.com/Allan-Nava/cragcast
-      pushed: '2026-12-08'
+      pushed: '2026-12-09'
     - name: keycloak-identity-provider-druid
       url: https://github.com/HiWay-Media/keycloak-identity-provider-druid
       pushed: '2026-11-23'
@@ -516,14 +516,14 @@ skills:
     curated: true
     where: projects
     repos:
+    - name: cragcast
+      url: https://github.com/Allan-Nava/cragcast
+      pushed: '2026-12-09'
     - name: streamprobe-operator
       url: https://github.com/Allan-Nava/streamprobe-operator
       pushed: '2026-12-08'
     - name: nomad2k8s
       url: https://github.com/Allan-Nava/nomad2k8s
-      pushed: '2026-12-08'
-    - name: cragcast
-      url: https://github.com/Allan-Nava/cragcast
       pushed: '2026-12-08'
   NATS JetStream:
     group: data
@@ -612,7 +612,7 @@ skills:
     repos:
     - name: cragcast
       url: https://github.com/Allan-Nava/cragcast
-      pushed: '2026-12-08'
+      pushed: '2026-12-09'
     - name: cragbook
       url: https://github.com/Allan-Nava/cragbook
       pushed: '2026-10-28'
