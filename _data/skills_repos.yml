@@ -193,6 +193,9 @@ skills:
     curated: true
     where: projects
     repos:
+    - name: hwm-go-utils
+      url: https://github.com/HiWay-Media/hwm-go-utils
+      pushed: '2026-12-13'
     - name: streamprobe-operator
       url: https://github.com/Allan-Nava/streamprobe-operator
       pushed: '2026-12-08'
@@ -241,9 +244,6 @@ skills:
     - name: gpuledger
       url: https://github.com/HiWay-Media/gpuledger
       pushed: '2026-09-28'
-    - name: hwm-go-utils
-      url: https://github.com/HiWay-Media/hwm-go-utils
-      pushed: '2026-09-24'
     - name: galera-doctor
       url: https://github.com/Allan-Nava/galera-doctor
       pushed: '2026-09-23'
