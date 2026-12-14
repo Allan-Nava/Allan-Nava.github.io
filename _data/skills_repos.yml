@@ -193,12 +193,12 @@ skills:
     curated: true
     where: projects
     repos:
+    - name: streamprobe-operator
+      url: https://github.com/Allan-Nava/streamprobe-operator
+      pushed: '2026-12-14'
     - name: hwm-go-utils
       url: https://github.com/HiWay-Media/hwm-go-utils
       pushed: '2026-12-13'
-    - name: streamprobe-operator
-      url: https://github.com/Allan-Nava/streamprobe-operator
-      pushed: '2026-12-08'
     - name: pqprobe
       url: https://github.com/Allan-Nava/pqprobe
       pushed: '2026-12-08'
@@ -398,7 +398,7 @@ skills:
     repos:
     - name: streamprobe-operator
       url: https://github.com/Allan-Nava/streamprobe-operator
-      pushed: '2026-12-08'
+      pushed: '2026-12-14'
     - name: segcheck
       url: https://github.com/Allan-Nava/segcheck
       pushed: '2026-12-02'
@@ -516,12 +516,12 @@ skills:
     curated: true
     where: projects
     repos:
+    - name: streamprobe-operator
+      url: https://github.com/Allan-Nava/streamprobe-operator
+      pushed: '2026-12-14'
     - name: cragcast
       url: https://github.com/Allan-Nava/cragcast
       pushed: '2026-12-13'
-    - name: streamprobe-operator
-      url: https://github.com/Allan-Nava/streamprobe-operator
-      pushed: '2026-12-08'
     - name: nomad2k8s
       url: https://github.com/Allan-Nava/nomad2k8s
       pushed: '2026-12-08'
@@ -626,7 +626,7 @@ skills:
     repos:
     - name: streamprobe-operator
       url: https://github.com/Allan-Nava/streamprobe-operator
-      pushed: '2026-12-08'
+      pushed: '2026-12-14'
     - name: checkfleet
       url: https://github.com/Allan-Nava/checkfleet
       pushed: '2026-10-21'
