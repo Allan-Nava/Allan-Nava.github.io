@@ -418,7 +418,7 @@ skills:
     repos:
     - name: cragcast
       url: https://github.com/Allan-Nava/cragcast
-      pushed: '2026-12-13'
+      pushed: '2026-12-14'
     - name: keycloak-identity-provider-druid
       url: https://github.com/HiWay-Media/keycloak-identity-provider-druid
       pushed: '2026-11-23'
@@ -521,7 +521,7 @@ skills:
       pushed: '2026-12-14'
     - name: cragcast
       url: https://github.com/Allan-Nava/cragcast
-      pushed: '2026-12-13'
+      pushed: '2026-12-14'
     - name: nomad2k8s
       url: https://github.com/Allan-Nava/nomad2k8s
       pushed: '2026-12-08'
@@ -612,7 +612,7 @@ skills:
     repos:
     - name: cragcast
       url: https://github.com/Allan-Nava/cragcast
-      pushed: '2026-12-13'
+      pushed: '2026-12-14'
     - name: cragbook
       url: https://github.com/Allan-Nava/cragbook
       pushed: '2026-10-28'
