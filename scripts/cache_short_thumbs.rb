@@ -37,7 +37,8 @@ DRY = ENV['DRY_RUN'] == '1'
 
 def fetch(url, path, redirects = 3)
   res = Net::HTTP.get_response(URI(url))
-  return fetch(res['location'], path, redirects - 1) if res.is_a?(Net::HTTPRedirection) && redirects.positive?
+  # A Location can be relative (`/path`): resolve it against the URL just asked for.
+  return fetch(URI.join(url, res['location']).to_s, path, redirects - 1) if res.is_a?(Net::HTTPRedirection) && redirects.positive?
   return :missing if res.is_a?(Net::HTTPNotFound)
   return :error unless res.is_a?(Net::HTTPSuccess)
 
@@ -120,7 +121,13 @@ images.each do |url|
 
   Dir.mktmpdir do |dir|
     src = File.join(dir, 'source')
-    unless fetch(url, src) == :ok && system('cwebp', '-quiet', '-q', QUALITY.to_s, '-resize', WIDTH.to_s, '0', src, '-o', target)
+    ok = begin
+      fetch(url, src) == :ok
+    rescue StandardError => e
+      warn "#{url}: #{e.class}: #{e.message}"
+      false
+    end
+    unless ok && system('cwebp', '-quiet', '-q', QUALITY.to_s, '-resize', WIDTH.to_s, '0', src, '-o', target)
       FileUtils.rm_f(target)
       img_failed << url
       next
