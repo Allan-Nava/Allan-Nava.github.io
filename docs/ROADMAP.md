@@ -184,11 +184,20 @@ Milestone chiusa il 2026-12-21.
 
 Nono giro, aperto il 2026-12-21 dopo la v3.1. Cosa vede chi arriva in home o finisce di leggere un post: un hero che appare solo a fine animazione, pulsanti di condivisione rimasti al template del 2016, un progetto mostrato due volte. Milestone `v3.2` su GitHub, issue create a mano.
 
-- [x] **Hero della home visibile senza aspettare l'animazione** (#206) — uno screenshot headless a 6 s mostrava solo il kicker e "I build". In `motion.scss` `word-in` e `lede-in` partono da `opacity: 0.35` invece che da 0 (un elemento invisibile non conta come LCP), la cascata del titolo scende da ~2 s a ~1,1 s e sottotitolo, bottoni e numeri entrano a 160-320 ms invece che a 1300-1600. LCP non misurato prima: la quota giornaliera di PageSpeed Insights era esaurita.
+- [x] **Hero della home visibile senza aspettare l'animazione** (#206) — uno screenshot headless a 6 s mostrava solo il kicker e "I build". In `motion.scss` `word-in` e `lede-in` partono da `opacity: 0.35` invece che da 0 (un elemento invisibile non conta come LCP), la cascata del titolo scende da ~2 s a ~1,1 s e sottotitolo, bottoni e numeri entrano a 160-320 ms invece che a 1300-1600. Misurato dopo, dagli artifact di Lighthouse CI (un giro, mobile simulato): l'LCP della home e' passato da 2,70 s a 3,28 s, con l'elemento LCP spostato da `h1.lede-title` a `p.lede-sub` e il TBT da 0 a 156 ms. Lighthouse in laboratorio non simula le animazioni CSS, quindi il miglioramento di #206 vale per chi cattura la pagina, non per questo numero; il peggioramento va capito in #210.
 - [x] **Pulsanti di condivisione dei post** (#207) — in `_includes/author.html`: LinkedIn riacceso e messo per primo (`share-offsite`), il Tweet con `url`, `text` e `via` da `site.twitter.username` invece del "by @" vuoto, Facebook come link normale invece di `javascript:void(0)`; URL e titolo passano da `url_encode`, ogni link ha un `aria-label` che dice dove condivide. Via i blocchi commentati di Google+, reddit e il vecchio LinkedIn, e i loro stili in `share.sass`. "Copy link" non aggiunto: il link dell'intestazione di sezione lo fa gia'.
 - [x] **Recent projects senza i progetti gia' in evidenza** (#208) — in home "Recent projects" salta i post il cui `github:` e' in `_data/featured.yml` e mostra i sei piu' recenti rimasti.
 
 Milestone chiusa il 2026-12-21.
+
+## v3.3 — Misurare e alleggerire
+
+Decimo giro, aperto il 2026-12-21 quando il confronto di #206 ha mostrato che i numeri di Lighthouse stavano in un artifact da scaricare ed erano di un giro solo. Prima un numero leggibile a ogni push, poi l'LCP delle pagine sopra 2,5 s. Milestone `v3.3` su GitHub, issue create a mano.
+
+- [x] **Lighthouse CI che si legge** (#209) — `numberOfRuns` da 1 a 3 in `lighthouserc.json`; un passo finale di `lighthouse.yml` scrive nel job summary una riga per pagina (performance, LCP, FCP, TBT, CLS, elemento LCP), dalla run mediana per LCP.
+- [ ] **LCP della home sotto 2,5 s** (#210) — 3,28 s, elemento `p.lede-sub`, render delay 2,8 s, TBT 156 ms.
+- [ ] **LCP di /map e /blog** (#211) — 3,90 s (`img.leaflet-tile`) e 3,68 s (`img.thumb-img`).
+- [ ] **Foto profilo di /about/** (#212) — `profile_old.jpg`, 439 KB, mostrata a 128 px.
 
 ## ✅ Fatte
 

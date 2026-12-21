@@ -46,6 +46,7 @@ jobs:
           npx --yes http-server ./_site -p 8080 --silent &
           npx --yes wait-on -t 30000 http://localhost:8080/
       - name: Run Lighthouse CI
+        id: lhci
         uses: treosh/lighthouse-ci-action@v12
         with:
           # Structural pages only — no individual posts, so the budget is not
@@ -65,3 +66,36 @@ jobs:
           configPath: ./lighthouserc.json
           uploadArtifacts: true
           temporaryPublicStorage: true
+      # The numbers on the run page (#209): one row per page, the median of the three runs
+      # (numberOfRuns in lighthouserc.json) by LCP, so a push can be compared with the last one
+      # without downloading the artifact. Runs even when an assertion fails.
+      - name: Summary table
+        if: always()
+        env:
+          RESULTS: ${{ steps.lhci.outputs.resultsPath }}
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, statistics
+          runs = {}
+          for f in glob.glob(os.path.join(os.environ.get("RESULTS") or ".lighthouseci", "lhr-*.json")):
+              d = json.load(open(f))
+              path = d["finalDisplayedUrl"].split(":8080", 1)[-1] or "/"
+              runs.setdefault(path, []).append(d)
+          rows = ["| Page | Perf | LCP | FCP | TBT | CLS | LCP element |", "|---|---|---|---|---|---|---|"]
+          for path, ds in runs.items():
+              ds.sort(key=lambda d: d["audits"]["largest-contentful-paint"]["numericValue"])
+              d = ds[len(ds) // 2]
+              a = d["audits"]
+              try:
+                  el = a["largest-contentful-paint-element"]["details"]["items"][0]["items"][0]["node"]["selector"].split(" > ")[-1]
+              except (KeyError, IndexError):
+                  el = ""
+              rows.append(f"| `{path}` | {d['categories']['performance']['score'] * 100:.0f} "
+                          f"| {a['largest-contentful-paint']['numericValue'] / 1000:.2f} s "
+                          f"| {a['first-contentful-paint']['numericValue'] / 1000:.2f} s "
+                          f"| {a['total-blocking-time']['numericValue']:.0f} ms "
+                          f"| {a['cumulative-layout-shift']['numericValue']:.3f} | `{el}` |")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              out.write("### Lighthouse, mobile (median of %d runs)\n\n" % max((len(v) for v in runs.values()), default=0))
+              out.write("\n".join(rows) + "\n")
+          PY
