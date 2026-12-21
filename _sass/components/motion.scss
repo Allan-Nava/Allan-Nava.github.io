@@ -304,9 +304,13 @@
 	to { text-decoration-color: var(--color-accent-border); }
 }
 
+/* Il testo dell'apertura non parte mai da opacity 0 (#206): un elemento invisibile non conta
+   come Largest Contentful Paint, quindi l'LCP aspettava la fine della cascata (~2 s), e chi
+   cattura la pagina (anteprime, screenshot, crawler che fanno rendering) trovava un buco nero.
+   Parte gia' leggibile e sale; l'animazione e' un di piu', non la condizione per vedere. */
 @keyframes word-in {
 	from {
-		opacity: 0;
+		opacity: 0.35;
 		transform: translateY(0.42em);
 	}
 	to {
@@ -317,7 +321,7 @@
 
 @keyframes lede-in {
 	from {
-		opacity: 0;
+		opacity: 0.35;
 		transform: translateY(18px);
 	}
 	to {
@@ -339,7 +343,7 @@
 	   "pipelines". */
 	.lede-title .em.rotator {
 		animation: rotate-width 15s var(--ease) infinite,
-			underline-in var(--dur-slow) var(--ease) 1900ms both;
+			underline-in var(--dur-slow) var(--ease) 1100ms both;
 	}
 
 	/* Ingresso a cascata dell'apertura. */
@@ -353,23 +357,25 @@
 
 	.lede > .lede-kicker { animation-delay: 40ms; }
 	.lede > .lede-title:not(.is-split) { animation-delay: 100ms; }
-	.lede > .lede-sub { animation-delay: 1300ms; }
-	.lede > .hero-actions { animation-delay: 1450ms; }
-	.lede > .hero-stats { animation-delay: 1600ms; }
+	/* Ritardi corti (#206): prima erano 1300-1600 ms, e sottotitolo, bottoni e numeri restavano
+	   nascosti finche' il titolo non aveva finito. */
+	.lede > .lede-sub { animation-delay: 160ms; }
+	.lede > .hero-actions { animation-delay: 240ms; }
+	.lede > .hero-stats { animation-delay: 320ms; }
 
 	/* Con il JS il titolo entra parola per parola (le avvolge
 	   _includes/interactions.html, che aggiunge anche `is-split`); senza,
 	   resta la dissolvenza a blocco qui sopra. */
 	.lede-title.is-split .w {
 		display: inline-block;
-		animation: word-in 760ms var(--ease-out) both;
-		animation-delay: calc(var(--wi, 0) * 70ms + 120ms);
+		animation: word-in 520ms var(--ease-out) both;
+		animation-delay: calc(var(--wi, 0) * 35ms + 60ms);
 	}
 
 	/* La sottolineatura delle parole in evidenza si accende quando la cascata
-	   ha finito (15 parole x 42ms + durata). */
+	   ha finito (15 parole x 35 ms + 60 ms + 520 ms, circa 1,1 s). */
 	.lede-title .em {
-		animation: underline-in var(--dur-slow) var(--ease) 1900ms both;
+		animation: underline-in var(--dur-slow) var(--ease) 1100ms both;
 	}
 
 	/* Parallasse: l'apertura sale e sfuma mentre si scorre. */
