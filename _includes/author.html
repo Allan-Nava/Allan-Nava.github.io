@@ -7,28 +7,27 @@
         <h4 class="name">{{ site.authors[page.author].name }}</h4>
         <p class="bio">{{ site.authors[page.author].bio }}</p>
 
+        {%- comment -%}
+        Share links (#207). LinkedIn first: it is where a technical post travels. The URL and title
+        are url_encode'd (titles carry "&", "|" and emoji); the Tweet credits site.twitter.username
+        through `via`, which the old "by @{{ author.twitter }}" never had (the field did not exist).
+        Plain links that open a new tab, no javascript: hrefs. Google+, reddit and the template's
+        commented-out blocks are gone.
+        {%- endcomment -%}
+        {%- assign share_url = site.url | append: page.url | url_encode -%}
+        {%- assign share_title = page.title | url_encode %}
         <div class="share">
-            <!-- Note: Only use three share links if your site width is set to large -->
-            <!-- If site width is set to normal, you may choose any two share links -->
-            <a class="twitter" href="https://twitter.com/intent/tweet?text={{ site.url }}{{ page.url }} - {{ page.title }} by @{{ site.authors[page.author].twitter }}">
+            <a class="linkedin" aria-label="Share on LinkedIn" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}" target="_blank" rel="noopener">
+                <svg class="icon icon-linkedin"><use xlink:href="#icon-linkedin"></use></svg><span class="icon-linkedin">Share</span>
+            </a>
+
+            <a class="twitter" aria-label="Share on X (Twitter)" href="https://twitter.com/intent/tweet?url={{ share_url }}&amp;text={{ share_title }}{% if site.twitter.username %}&amp;via={{ site.twitter.username }}{% endif %}" target="_blank" rel="noopener">
                 <svg class="icon icon-twitter"><use xlink:href="#icon-twitter"></use></svg><span class="icon-twitter">Tweet</span>
             </a>
 
-            <a class="facebook" href="javascript:void(0)" onclick="window.open('https://facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href), 'facebook-share-dialog', 'width=626,height=436'); return false;">
+            <a class="facebook" aria-label="Share on Facebook" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url }}" target="_blank" rel="noopener">
                 <svg class="icon icon-facebook"><use xlink:href="#icon-facebook"></use></svg><span class="icon-facebook-rect">Share</span>
             </a>
-
-            <!-- <a class="google-plus" href="https://plus.google.com/share?url={{ site.url }}{{ page.url }}" target="_blank">
-                <svg class="icon icon-google-plus"><use xlink:href="#icon-google-plus"></use></svg><span class="icon-google-plus">Share</span>
-            </a> -->
-
-            <!-- <a class="linkedin" href="https://www.linkedin.com/shareArticle?mini=true&amp;url={{ site.url }}{{ page.url }}&amp;title={{ page.title }}&amp;summary={{ page.description }}&amp;source={{ site.url }}" target="_blank">
-                <svg class="icon icon-linkedin"><use xlink:href="#icon-linkedin"></use></svg><span class="icon-linkedin">Share</span>
-            </a> -->
-
-            <!-- <a class="reddit" href="https://reddit.com/submit?url={{ site.url }}{{ page.url }}&amp;title={{ page.title }}" target="_blank">
-                <svg class="icon icon-reddit"><use xlink:href="#icon-reddit"></use></svg><span class="icon-reddit">Share</span>
-            </a> -->
         </div>
     </div>
 </section>

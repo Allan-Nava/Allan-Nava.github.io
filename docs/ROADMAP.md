@@ -185,7 +185,7 @@ Milestone chiusa il 2026-12-21.
 Nono giro, aperto il 2026-12-21 dopo la v3.1. Cosa vede chi arriva in home o finisce di leggere un post: un hero che appare solo a fine animazione, pulsanti di condivisione rimasti al template del 2016, un progetto mostrato due volte. Milestone `v3.2` su GitHub, issue create a mano.
 
 - [x] **Hero della home visibile senza aspettare l'animazione** (#206) — uno screenshot headless a 6 s mostrava solo il kicker e "I build". In `motion.scss` `word-in` e `lede-in` partono da `opacity: 0.35` invece che da 0 (un elemento invisibile non conta come LCP), la cascata del titolo scende da ~2 s a ~1,1 s e sottotitolo, bottoni e numeri entrano a 160-320 ms invece che a 1300-1600. LCP non misurato prima: la quota giornaliera di PageSpeed Insights era esaurita.
-- [ ] **Pulsanti di condivisione dei post** (#207) — il Tweet finisce con "by @" vuoto, LinkedIn e' commentato, Facebook usa `javascript:void(0)`, Google+ resta nel sorgente commentato; riaccendere LinkedIn e sistemare il resto.
+- [x] **Pulsanti di condivisione dei post** (#207) — in `_includes/author.html`: LinkedIn riacceso e messo per primo (`share-offsite`), il Tweet con `url`, `text` e `via` da `site.twitter.username` invece del "by @" vuoto, Facebook come link normale invece di `javascript:void(0)`; URL e titolo passano da `url_encode`, ogni link ha un `aria-label` che dice dove condivide. Via i blocchi commentati di Google+, reddit e il vecchio LinkedIn, e i loro stili in `share.sass`. "Copy link" non aggiunto: il link dell'intestazione di sezione lo fa gia'.
 - [ ] **Recent projects senza i progetti gia' in evidenza** (#208) — in home cragcast compare in tutte e due le sezioni.
 
 ## ✅ Fatte
