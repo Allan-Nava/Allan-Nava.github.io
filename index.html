@@ -66,6 +66,28 @@ Il testo dell'apertura si modifica qui: è l'unico punto in cui vive.
 </section>
 
 <section class="home-section">
+    {%- comment -%}
+    The featured projects (#203): the list in _data/featured.yml, the same one as the About page and
+    the GitHub profile README, with each entry's card from its project post (matched on the post's
+    `github:` field). The first six; the rest are on /about/.
+    {%- endcomment -%}
+    <div class="section-head">
+        <h2 class="section-title">Featured projects</h2>
+        <a class="section-link" href="{{ site.url }}/about/#open-source">All {{ site.data.featured | size }} featured <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="list">
+        {% for f in site.data.featured limit: 6 %}
+            {%- assign repo = site.github_username | append: "/" | append: f.name -%}
+            {%- assign fpost = projectPosts | where: "github", repo | first -%}
+            {%- if fpost %}
+            {% include project-card.html post=fpost text=f.description %}
+            {%- endif %}
+        {% endfor %}
+    </div>
+</section>
+
+<section class="home-section">
     <div class="section-head">
         <h2 class="section-title">Recent projects</h2>
         <a class="section-link" href="{{ site.url }}/projects/">All {{ site.data.counts.projects }} projects <span aria-hidden="true">→</span></a>
@@ -73,31 +95,7 @@ Il testo dell'apertura si modifica qui: è l'unico punto in cui vive.
 
     <div class="list">
         {% for post in projectPosts limit: 5 %}
-            <article class="item" data-tags="{% for t in post.tag %}{{ t | slugify }} {% endfor %}">
-                <a class="url" href="{% if post.externalLink %}{{ post.externalLink }}{% else %}{{ site.url }}{{ post.url }}{% endif %}"{% if post.externalLink %} rel="noopener"{% endif %}>
-                    {% if post.image and post.image != "" %}
-                        <span class="thumb thumb-project"><img class="thumb-img" src="{{ post.image }}" alt="" loading="lazy" decoding="async" width="480" height="270"></span>
-                    {% else %}
-                        <span class="thumb thumb-placeholder ph-{{ post.title | card_palette }}" aria-hidden="true"><span class="mono">{{ post.title | card_initials }}</span></span>
-                    {% endif %}
-
-                    <span class="body">
-                        <h3 class="title">{{ post.title }}{% if post.externalLink %}<span class="ext" aria-hidden="true">↗</span>{% endif %}</h3>
-                        {%- comment -%} Il testo della card: la description originale di un progetto se _plugins/seo.rb l'ha arricchita
-                        (card_description), altrimenti la description, saltata se generata (video_descriptions.rb). {%- endcomment -%}
-                        {%- assign card_text = "" -%}
-                        {%- if post.card_description -%}{%- assign card_text = post.card_description -%}
-                        {%- elsif post.description and post.description != "" and post.description_generated != true -%}{%- assign card_text = post.description -%}{%- endif -%}
-                        {% if card_text != "" %}
-                            <span class="excerpt">{{ card_text | strip_html | truncate: 130 }}</span>
-                        {% endif %}
-                        <span class="meta">
-                            <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date: "%b %d, %Y" }}</time>
-                            {% if post.tag and post.tag.first %}<span class="dot" aria-hidden="true">·</span><span class="tag">{{ post.tag.first }}</span>{% endif %}
-                        </span>
-                    </span>
-                </a>
-            </article>
+            {% include project-card.html post=post %}
         {% endfor %}
     </div>
 </section>

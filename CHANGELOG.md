@@ -13,6 +13,7 @@ nuove pagine, workflow o feature di build, **patch** = fix e ritocchi. Le milest
 
 ### Aggiunto
 
+- **Progetti in evidenza in home** (#203) — prima di "Recent projects", i primi sei di `_data/featured.yml` con le card dei loro post progetto; la card e' ora `_includes/project-card.html`.
 - **Un solo elenco di progetti in evidenza** — `_data/featured.yml` alimenta la sezione "Open source" di `/about/` e, tramite `/featured.json`, la tabella "Featured Projects" del README del profilo GitHub, che `update-readme.yml` riscrive ogni 6 ore. Le due vetrine non possono piu' divergere; ora mostrano gli stessi 10 progetti.
 - **nava-ui si aggiorna da solo, con una PR** — `nava-ui-update.yml` ogni lunedi' confronta la versione fissata con l'ultima release del kit e, se e' nuova, sincronizza, controlla il contrasto e apre la PR. Il sito e' passato a nava-ui **v0.11.0** (nessun valore cambiato nei file che importa).
 - **Un gemello Markdown per ogni post** (#192) — `/blog/…/post.md` accanto all'HTML, scritto da `_plugins/markdown_twins.rb` dopo il build: il testo del post senza navigazione, footer e script, per gli strumenti AI che lo cercano. Linkato dalla pagina (`<link rel="alternate" type="text/markdown">`) e da `/llms.txt`.

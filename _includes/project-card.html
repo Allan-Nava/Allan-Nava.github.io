@@ -1,0 +1,35 @@
+{%- comment -%}
+A project card on the home page: thumbnail, title, text, date and first tag.
+  post  the project post (required)
+  text  optional: the card's text, in place of the post's own description; the Featured
+        section passes the one-sentence description from _data/featured.yml
+Moved out of index.html when the Featured section (#203) started using the same card.
+{%- endcomment -%}
+{%- comment -%} `card`, not `post`: an include shares the page's variables, and assigning `post` here would overwrite the caller's loop variable. {%- endcomment -%}
+{%- assign card = include.post -%}
+            <article class="item" data-tags="{% for t in card.tag %}{{ t | slugify }} {% endfor %}">
+                <a class="url" href="{% if card.externalLink %}{{ card.externalLink }}{% else %}{{ site.url }}{{ card.url }}{% endif %}"{% if card.externalLink %} rel="noopener"{% endif %}>
+                    {% if card.image and card.image != "" %}
+                        <span class="thumb thumb-project"><img class="thumb-img" src="{{ card.image }}" alt="" loading="lazy" decoding="async" width="480" height="270"></span>
+                    {% else %}
+                        <span class="thumb thumb-placeholder ph-{{ card.title | card_palette }}" aria-hidden="true"><span class="mono">{{ card.title | card_initials }}</span></span>
+                    {% endif %}
+
+                    <span class="body">
+                        <h3 class="title">{{ card.title }}{% if card.externalLink %}<span class="ext" aria-hidden="true">↗</span>{% endif %}</h3>
+                        {%- comment -%} Il testo della card: la description originale di un progetto se _plugins/seo.rb l'ha arricchita
+                        (card_description), altrimenti la description, saltata se generata (video_descriptions.rb). {%- endcomment -%}
+                        {%- assign card_text = "" -%}
+                        {%- if include.text -%}{%- assign card_text = include.text -%}
+                        {%- elsif card.card_description -%}{%- assign card_text = card.card_description -%}
+                        {%- elsif card.description and card.description != "" and card.description_generated != true -%}{%- assign card_text = card.description -%}{%- endif -%}
+                        {% if card_text != "" %}
+                            <span class="excerpt">{{ card_text | strip_html | truncate: 130 }}</span>
+                        {% endif %}
+                        <span class="meta">
+                            <time datetime="{{ card.date | date:"%Y-%m-%d" }}">{{ card.date | date: "%b %d, %Y" }}</time>
+                            {% if card.tag and card.tag.first %}<span class="dot" aria-hidden="true">·</span><span class="tag">{{ card.tag.first }}</span>{% endif %}
+                        </span>
+                    </span>
+                </a>
+            </article>
