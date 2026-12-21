@@ -180,6 +180,14 @@ Ottavo giro, dopo che la pagina About e il README del profilo GitHub si erano tr
 Milestone chiusa il 2026-12-21.
 - [x] **Link morti del controllo mensile** (#170) — secondo giro, sul report del 2026-12-02. `tv.sevillafc.es` risponde 404 su ogni percorso: nel post su Sevilla FC+ il link va all'annuncio di HiWay Media sulla piattaforma. **Bug vero nei gemelli Markdown**: `post.url` e' percent-encoded, quindi il gemello di `après-ski-pila` finiva su disco col nome letterale `apr%C3%A8s…` e l'URL dava 404; `markdown_twins.rb` ora scrive il nome decodificato. **Bug vero nelle miniature**: Jekyll salta i file che iniziano con `_`, e un videoid come `__looq50f_4` lasciava `<picture>` a puntare a una WebP mai pubblicata; `include:` in `_config.yml` le fa uscire. **Bug vero nel link checker**: `--ignore-urls` tratta come regex solo una voce tra due `/`, e `//(www\.)?livereporter\.com` era un letterale che non combaciava mai, per questo livereporter e superenduro tornavano a ogni giro. Il logo di livereporter (404 anche da browser) e' tolto; il video di Bal Harbour 2018 non e' piu' pubblico (miniatura 404, oEmbed 403): il post resta col solo titolo, come i tre del 2019.
 
+## v3.2 — Prima impressione
+
+Nono giro, aperto il 2026-12-21 dopo la v3.1. Cosa vede chi arriva in home o finisce di leggere un post: un hero che appare solo a fine animazione, pulsanti di condivisione rimasti al template del 2016, un progetto mostrato due volte. Milestone `v3.2` su GitHub, issue create a mano.
+
+- [ ] **Hero della home visibile senza aspettare l'animazione** (#206) — uno screenshot headless a 6 s mostra solo il kicker e "I build"; il testo va visibile di default, l'animazione resta un miglioramento; LCP misurato prima e dopo.
+- [ ] **Pulsanti di condivisione dei post** (#207) — il Tweet finisce con "by @" vuoto, LinkedIn e' commentato, Facebook usa `javascript:void(0)`, Google+ resta nel sorgente commentato; riaccendere LinkedIn e sistemare il resto.
+- [ ] **Recent projects senza i progetti gia' in evidenza** (#208) — in home cragcast compare in tutte e due le sezioni.
+
 ## ✅ Fatte
 
 - [x] **Mappa delle escursioni** — `/map` con Leaflet; post con `lat`/`lng` → marker (15 post geolocalizzati al lancio).
