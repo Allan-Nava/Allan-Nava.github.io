@@ -118,7 +118,7 @@ Il testo dell'apertura si modifica qui: è l'unico punto in cui vive.
 
     <div class="list">
         {% for post in blogPosts limit: 4 %}
-            {% include blog-post.html %}
+            {% include blog-post.html lazy=true %}
         {% endfor %}
     </div>
 </section>

@@ -27,8 +27,13 @@ assegna se il file c'e'): l'oardefault e' 1080x1920, fino a 500 KB, per un riqua
 ~100px, e una pagina di Short scaricava 1.65 MB di anteprime (ora 229 KB, misurato). Le
 prime quattro card del ciclo stanno sopra la piega su un telefono (412x823) e l'LCP e' una di
 loro: niente lazy loading, e la prima con `fetchpriority="high"`; le altre restano lazy.
+#210: questo vale per /blog. In home le card dei post stanno sotto apertura, Featured e Recent
+projects, e caricate subito rubavano banda a CSS e font prima dell'LCP (175 KB di immagini
+partite a 20 ms): la home passa `lazy=true` e sono tutte lazy.
 {%- endcomment -%}
-{%- if forloop.index and forloop.index <= 4 -%}
+{%- if include.lazy -%}
+    {%- assign thumb_loading = 'loading="lazy"' -%}
+{%- elsif forloop.index and forloop.index <= 4 -%}
     {%- capture thumb_loading %}loading="eager"{% if forloop.first %} fetchpriority="high"{% endif %}{% endcapture -%}
 {%- else -%}
     {%- assign thumb_loading = 'loading="lazy"' -%}
