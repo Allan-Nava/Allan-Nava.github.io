@@ -78,10 +78,12 @@ fact changes here, in _includes/schema-person.html (jobTitle, worksFor, knowsAbo
   <p>The main projects, all on <a href="https://github.com/Allan-Nava" rel="me">GitHub</a>:</p>
   <ul class="about-projects">
     <li><a href="https://github.com/Allan-Nava/checkfleet">checkfleet</a> — infrastructure health checks in one Go binary: TLS expiry, HTTP, DNS, NATS, Kafka, PostgreSQL, Consul, HAProxy and more, with no agents and no server.</li>
+    <li><a href="https://github.com/Allan-Nava/cragcast">cragcast</a> — can I climb there tomorrow? Go, maybe or no go for crags in Lombardy, from the weather and the wall's aspect: a Java scorer run hourly by a GitHub Action, a React page on GitHub Pages. <a href="{{ site.url }}/cragcast/">Live</a>.</li>
+    <li><a href="https://github.com/Allan-Nava/keycloak-doctor">keycloak-doctor</a> — audits a Keycloak realm for the misconfigurations that get exploited: wildcard redirect URIs, missing PKCE, weak signing keys, brute-force detection off. One static Go binary, from an export file or a live server.</li>
+    <li><a href="https://github.com/Allan-Nava/pqprobe">pqprobe</a> — which classes of TLS client can still handshake with an endpoint, dialling it as a classical client and as a post-quantum one (ML-KEM).</li>
     <li><a href="https://github.com/Allan-Nava/streamprobe-operator">streamprobe-operator</a> — a Kubernetes operator that watches live HLS streams: is the playlist moving, and does the origin serve its live edge.</li>
     <li><a href="https://github.com/Allan-Nava/latencyprobe">latencyprobe</a> — checks how a live origin answers a low-latency HLS player: blocking reloads, delta updates, rendition reports and delivery latency.</li>
     <li><a href="https://github.com/Allan-Nava/whipbench">whipbench</a> — a vendor-neutral WebRTC benchmark over WHIP and WHEP: join time, latency, loss and jitter, comparable across servers.</li>
-    <li><a href="https://github.com/Allan-Nava/backlogsync">backlogsync</a> — BACKLOG.md as the single source of truth: a generated roadmap, a CI check and a one-way sync to GitHub issues and milestones.</li>
     <li><a href="https://github.com/Allan-Nava/nava-ui">nava-ui</a> — the small, dark-first CSS UI kit this site is built with.</li>
   </ul>
 </section>
