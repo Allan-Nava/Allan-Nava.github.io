@@ -29,6 +29,7 @@ nuove pagine, workflow o feature di build, **patch** = fix e ritocchi. Le milest
 
 ### Corretto
 
+- **Niente doppioni in home** (#208) — "Recent projects" salta i progetti gia' in "Featured projects".
 - **Pulsanti di condivisione** (#207) — LinkedIn riacceso e per primo; il Tweet non finisce piu' con "by @" vuoto; Facebook senza `javascript:`; URL e titoli codificati; tolti Google+ e reddit dal sorgente.
 - **L'apertura della home si vede subito** (#206) — titolo, sottotitolo, bottoni e numeri partivano da opacity 0 e comparivano dopo 1,3-2 s; ora partono leggibili e la cascata dura circa 1,1 s.
 - **Link morti, secondo giro** (#170) — il gemello Markdown di un post con un accento nello slug finiva su disco col nome percent-encoded (404); le miniature WebP/AVIF dei video il cui id inizia con `_` non venivano pubblicate da Jekyll; le due eccezioni di `--ignore-urls` del link checker non erano regex e non combaciavano mai. Sistemati anche il link a Sevilla FC+ (`tv.sevillafc.es`, 404), un logo sparito e un video non piu' pubblico.

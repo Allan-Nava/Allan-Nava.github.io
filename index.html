@@ -94,8 +94,18 @@ Il testo dell'apertura si modifica qui: è l'unico punto in cui vive.
     </div>
 
     <div class="list">
-        {% for post in projectPosts limit: 6 %}
+        {%- comment -%} The six newest projects that are not already in Featured projects (#208). {%- endcomment -%}
+        {%- assign featured_repos = "" | split: "" -%}
+        {%- for f in site.data.featured -%}
+            {%- capture repo %}{{ site.github_username }}/{{ f.name }}{% endcapture -%}
+            {%- assign featured_repos = featured_repos | push: repo -%}
+        {%- endfor -%}
+        {%- assign shown = 0 %}
+        {% for post in projectPosts %}
+            {%- if shown >= 6 %}{% break %}{% endif -%}
+            {%- if post.github and featured_repos contains post.github %}{% continue %}{% endif %}
             {% include project-card.html post=post %}
+            {%- assign shown = shown | plus: 1 -%}
         {% endfor %}
     </div>
 </section>

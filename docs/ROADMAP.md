@@ -180,13 +180,15 @@ Ottavo giro, dopo che la pagina About e il README del profilo GitHub si erano tr
 Milestone chiusa il 2026-12-21.
 - [x] **Link morti del controllo mensile** (#170) — secondo giro, sul report del 2026-12-02. `tv.sevillafc.es` risponde 404 su ogni percorso: nel post su Sevilla FC+ il link va all'annuncio di HiWay Media sulla piattaforma. **Bug vero nei gemelli Markdown**: `post.url` e' percent-encoded, quindi il gemello di `après-ski-pila` finiva su disco col nome letterale `apr%C3%A8s…` e l'URL dava 404; `markdown_twins.rb` ora scrive il nome decodificato. **Bug vero nelle miniature**: Jekyll salta i file che iniziano con `_`, e un videoid come `__looq50f_4` lasciava `<picture>` a puntare a una WebP mai pubblicata; `include:` in `_config.yml` le fa uscire. **Bug vero nel link checker**: `--ignore-urls` tratta come regex solo una voce tra due `/`, e `//(www\.)?livereporter\.com` era un letterale che non combaciava mai, per questo livereporter e superenduro tornavano a ogni giro. Il logo di livereporter (404 anche da browser) e' tolto; il video di Bal Harbour 2018 non e' piu' pubblico (miniatura 404, oEmbed 403): il post resta col solo titolo, come i tre del 2019.
 
-## v3.2 — Prima impressione
+## v3.2 — Prima impressione ✅ (milestone chiusa)
 
 Nono giro, aperto il 2026-12-21 dopo la v3.1. Cosa vede chi arriva in home o finisce di leggere un post: un hero che appare solo a fine animazione, pulsanti di condivisione rimasti al template del 2016, un progetto mostrato due volte. Milestone `v3.2` su GitHub, issue create a mano.
 
 - [x] **Hero della home visibile senza aspettare l'animazione** (#206) — uno screenshot headless a 6 s mostrava solo il kicker e "I build". In `motion.scss` `word-in` e `lede-in` partono da `opacity: 0.35` invece che da 0 (un elemento invisibile non conta come LCP), la cascata del titolo scende da ~2 s a ~1,1 s e sottotitolo, bottoni e numeri entrano a 160-320 ms invece che a 1300-1600. LCP non misurato prima: la quota giornaliera di PageSpeed Insights era esaurita.
 - [x] **Pulsanti di condivisione dei post** (#207) — in `_includes/author.html`: LinkedIn riacceso e messo per primo (`share-offsite`), il Tweet con `url`, `text` e `via` da `site.twitter.username` invece del "by @" vuoto, Facebook come link normale invece di `javascript:void(0)`; URL e titolo passano da `url_encode`, ogni link ha un `aria-label` che dice dove condivide. Via i blocchi commentati di Google+, reddit e il vecchio LinkedIn, e i loro stili in `share.sass`. "Copy link" non aggiunto: il link dell'intestazione di sezione lo fa gia'.
-- [ ] **Recent projects senza i progetti gia' in evidenza** (#208) — in home cragcast compare in tutte e due le sezioni.
+- [x] **Recent projects senza i progetti gia' in evidenza** (#208) — in home "Recent projects" salta i post il cui `github:` e' in `_data/featured.yml` e mostra i sei piu' recenti rimasti.
+
+Milestone chiusa il 2026-12-21.
 
 ## ✅ Fatte
 
