@@ -1,0 +1,54 @@
+# The featured projects: the one list behind the About page's "Open source" section and the
+# "Featured Projects" table of the GitHub profile README (github.com/Allan-Nava/Allan-Nava).
+# The site renders it on /about/ and publishes it as /featured.json; the profile repo's
+# update-readme.yml reads that JSON and rewrites the FEATURED region of its README. Change a
+# project here, never in either copy.
+#
+#   name         the repo name, as on GitHub (the link is github.com/Allan-Nava/<name>)
+#   description  one sentence, no trailing link; shown on both surfaces
+#   languages    badges on the README, in order; names the workflow knows (Go, Java,
+#                TypeScript, JavaScript, Docker, CSS)
+#   live         optional: where the project runs, shown as "Live"
+#
+# nakama-flutter is not Allan's project and never appears here.
+
+- name: checkfleet
+  description: "Infrastructure health checks in one Go binary: TLS expiry, HTTP, DNS, NATS, Kafka, PostgreSQL, Consul, HAProxy and more, with no agents and no server."
+  languages: [Go]
+
+- name: keycloak-doctor
+  description: "Audits a Keycloak realm for the misconfigurations that get exploited: wildcard redirect URIs, missing PKCE, weak signing keys, brute-force detection off. One static Go binary, from an export file or a live server."
+  languages: [Go]
+
+- name: cragcast
+  description: "Can I climb there tomorrow? Go, maybe or no go for crags in Lombardy, from the weather and the wall's aspect: a Java scorer run hourly by a GitHub Action, a React page on GitHub Pages."
+  languages: [Java, TypeScript]
+  live: https://allan-nava.github.io/cragcast/
+
+- name: whipbench
+  description: "A vendor-neutral WebRTC benchmark over WHIP and WHEP: join time, latency, loss and jitter, comparable across servers."
+  languages: [Go]
+
+- name: latencyprobe
+  description: "Checks how a live origin answers a low-latency HLS player: blocking reloads, delta updates, rendition reports and delivery latency."
+  languages: [Go]
+
+- name: pqprobe
+  description: "Which classes of TLS client can still handshake with an endpoint, dialling it as a classical client and as a post-quantum one (ML-KEM)."
+  languages: [Go]
+
+- name: streamprobe-operator
+  description: "A Kubernetes operator that watches live HLS streams: is the playlist moving, and does the origin serve its live edge."
+  languages: [Go]
+
+- name: Docker-FFmpeg-Nvenc
+  description: "A base Docker image with FFmpeg and NVENC, for GPU encoding."
+  languages: [Docker]
+
+- name: qrspi
+  description: "A phase-gated workflow for coding agents — Questions, Research, Spec, Plan, Implement — published as a Claude Code plugin on npm."
+  languages: [JavaScript]
+
+- name: nava-ui
+  description: "The small, dark-first CSS UI kit this site is built with."
+  languages: [CSS]
