@@ -5,7 +5,6 @@ date: 2026-08-19 17:23
 tag:
 - youtube
 - short
-image: "https://i.ytimg.com/vi/RZvVd8P7E3E/hqdefault.jpg"
 headerImage: false
 description: ""
 category: blog
@@ -14,5 +13,4 @@ lat: 40.7773387
 lng: 9.6730951
 ---
 
-<lite-youtube videoid="RZvVd8P7E3E" data-short playlabel="Bal Harbour 2018 🌅🌊"></lite-youtube>
 

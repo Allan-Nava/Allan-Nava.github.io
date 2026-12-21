@@ -30,7 +30,6 @@ locale: it_IT
 
 <div class="side-by-side">
     <div class="toleft">
-        <img class="image" src="https://www.livereporter.com/public/assets/img/logo.svg" alt="Livereporter site">
         <figcaption class="caption">Livereporter Site</figcaption>
     </div>
 

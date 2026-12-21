@@ -75,7 +75,9 @@ Jekyll::Hooks.register :site, :post_write do |site|
 
     head, title = MarkdownTwins.front_matter(post, site)
     text = MarkdownTwins.body(File.read(post.path, encoding: 'UTF-8'), site, by_slug)
-    dest = File.join(site.dest, MarkdownTwins.twin_url(post.url))
+    # post.url is percent-encoded (après -> apr%C3%A8s); the file on disk takes the real name,
+    # or the server looks for après and finds a file literally named apr%C3%A8s.
+    dest = File.join(site.dest, Jekyll::URL.unescape_path(MarkdownTwins.twin_url(post.url)))
     FileUtils.mkdir_p(File.dirname(dest))
     File.write(dest, "#{head}\n\n# #{title}\n\n#{text}\n")
     written += 1

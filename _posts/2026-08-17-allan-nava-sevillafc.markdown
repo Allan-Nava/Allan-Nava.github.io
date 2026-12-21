@@ -24,7 +24,7 @@ locale: it_IT
 ---
 
 Sito ufficiale e piattaforma video del **Sevilla FC**, il club di Siviglia: news e contenuti
-editoriali su `sevillafc.es`, la TV del club su `tv.sevillafc.es` con dirette e on demand, e il
+editoriali su `sevillafc.es`, la piattaforma OTT **Sevilla FC+** con dirette e on demand, e il
 casting verso TV e set-top box su `cast.sevillafc.es`.
 
 ## Com'è fatto
@@ -56,6 +56,6 @@ A novembre 2025 Sevilla FC+ ha vinto l'**oro come Best New Platform** ai **Sport
     <div class="toright">
         <p></p>
         <p><a href="https://sevillafc.es" target="_blank" rel="noopener">https://sevillafc.es</a></p>
-        <p><a href="https://tv.sevillafc.es" target="_blank" rel="noopener">https://tv.sevillafc.es</a></p>
+        <p><a href="https://hiway.media/en/news/sevilla-fc-and-hiway-media-unveil-new-digital-ecosystem-powered-by-pivot" target="_blank" rel="noopener">Sevilla FC+ e HiWay Media</a></p>
     </div>
 </div>

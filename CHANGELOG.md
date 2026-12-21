@@ -24,6 +24,10 @@ nuove pagine, workflow o feature di build, **patch** = fix e ritocchi. Le milest
 - **/blog/ da 2 MB a mezzo** (#187) — le card dei video verticali usano una copia WebP da 270px dell'anteprima (`scripts/cache_short_thumbs.rb`, `_plugins/short_thumbs.rb`) invece dell'originale di YouTube a 1080x1920; le prime quattro card non sono piu' lazy. Immagini 1.74 MB → 229 KB.
 - **Via jekyll-admin** (#184) — l'interfaccia /admin non la usava nessuno e portava 40 dei 51 alert di Dependabot; aggiornati `activesupport`, `addressable` e `nokogiri`. Resta `rubyzip`, bloccato da `github-pages`.
 
+### Corretto
+
+- **Link morti, secondo giro** (#170) — il gemello Markdown di un post con un accento nello slug finiva su disco col nome percent-encoded (404); le miniature WebP/AVIF dei video il cui id inizia con `_` non venivano pubblicate da Jekyll; le due eccezioni di `--ignore-urls` del link checker non erano regex e non combaciavano mai. Sistemati anche il link a Sevilla FC+ (`tv.sevillafc.es`, 404), un logo sparito e un video non piu' pubblico.
+
 ## [2.6.0] — 2026-11-25
 
 Tre mesi di lavoro dalla 2.5.0, chiusi con la milestone v2.8 della roadmap: il CSS come file in
