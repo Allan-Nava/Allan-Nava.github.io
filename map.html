@@ -20,7 +20,14 @@ raccogliere piu' post). Servono all'intro e alla lista sotto la mappa.
 
 <p class="map-intro">The hikes, climbs and trips written up on the blog: <strong>{{ geo.size }} posts in {{ places }} places</strong>. A number is how many posts a marker holds; a ringed one gathers nearby places, and a click zooms in. The full list is under the map. Add <code>lat</code>/<code>lng</code> to a post's front matter to put it on the map.</p>
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+{%- comment -%}
+#211: Leaflet is served from the site (assets/vendor/leaflet-1.9.4/, the unpkg files, same SRI
+hashes) instead of unpkg: one origin less to connect to before the map can ask for its tiles,
+which are the page's LCP. The tile server gets a preconnect for the same reason. Only divIcon
+markers are used, so Leaflet's images/ folder is not vendored.
+{%- endcomment %}
+<link rel="preconnect" href="https://tile.openstreetmap.org">
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/vendor/leaflet-1.9.4/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" />
 
 {%- comment -%}
 Questo blocco sta QUI e non in _sass/ perche' deve venire dopo il <link> di
@@ -158,7 +165,7 @@ Leaflet: il CSS del sito e' nel <head> e a parita' di specificita' perderebbe.
 </style>
 
 <div id="trip-map" class="map-frame" role="region" aria-label="Map of the places in the posts"></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{{ site.baseurl }}/assets/vendor/leaflet-1.9.4/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="></script>
 
 {%- comment -%}
 La stessa informazione della mappa, come lista: per chi usa la tastiera o un
