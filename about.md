@@ -78,8 +78,11 @@ fact changes here, in _includes/schema-person.html (jobTitle, worksFor, knowsAbo
   <p>The main projects, all on <a href="https://github.com/Allan-Nava" rel="me">GitHub</a>:</p>
   <ul class="about-projects">
     {%- comment -%} The list is _data/featured.yml, shared with the GitHub profile README via /featured.json. {%- endcomment -%}
+    {%- assign project_posts = site.posts | where: "projects", true -%}
     {%- for p in site.data.featured %}
-    <li><a href="https://github.com/{{ site.github_username }}/{{ p.name }}">{{ p.name }}</a> — {{ p.description }}{% if p.live %} <a href="{{ p.live }}">Live</a>.{% endif %}</li>
+    {%- assign repo = site.github_username | append: "/" | append: p.name -%}
+    {%- assign page_post = project_posts | where: "github", repo | first %}
+    <li><a href="https://github.com/{{ repo }}">{{ p.name }}</a> — {{ p.description }}{% if p.live %} <a href="{{ p.live }}">Live</a>.{% endif %}{% if page_post %} <a href="{{ site.url }}{{ page_post.url }}">Project page</a>.{% endif %}</li>
     {%- endfor %}
   </ul>
 </section>

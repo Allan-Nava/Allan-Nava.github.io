@@ -209,6 +209,17 @@ aliases.each do |alias_tag, canonical|
               "(_data/tag_aliases.yml) - use #{canonical.inspect}"
 end
 
+# Progetti in evidenza (#204): ogni voce di _data/featured.yml ha la sua pagina progetto, trovata
+# dal campo `github:` del post; About, home e il README del profilo linkano quella pagina.
+featured = YAML.safe_load(File.read(File.join(ROOT, '_data', 'featured.yml'), encoding: 'UTF-8')) || []
+project_repos = posts.filter_map { |p| File.read(p, encoding: 'UTF-8')[/^github:\s*"?([^"\s]+)"?\s*$/, 1] }
+featured.each do |f|
+  repo = "Allan-Nava/#{f['name']}"
+  next if project_repos.include?(repo)
+
+  errors << "_data/featured.yml: #{f['name']} has no project page (no post with `github: #{repo}`)"
+end
+
 puts "Checked #{posts.size} posts."
 warnings.each { |w| puts "WARN  #{w}" }
 errors.each { |e| puts "ERROR #{e}" }

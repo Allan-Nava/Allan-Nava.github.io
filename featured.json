@@ -5,10 +5,15 @@ permalink: /featured.json
 {%- comment -%}
 The featured projects from _data/featured.yml, for the GitHub profile README: its
 update-readme.yml fetches this file and rewrites the README's FEATURED region. The fields are
-the data file's, plus the GitHub URL; `jsonify` does the escaping.
+the data file's, plus the GitHub URL and `page`, the project page on this site (the post
+whose `github:` field names the repo; validate_posts.rb fails when there is none). `jsonify`
+does the escaping.
 {%- endcomment -%}
 [
+{%- assign project_posts = site.posts | where: "projects", true -%}
 {%- for p in site.data.featured %}
-{"name":{{ p.name | jsonify }},"url":{{ "https://github.com/" | append: site.github_username | append: "/" | append: p.name | jsonify }},"description":{{ p.description | jsonify }},"languages":{{ p.languages | jsonify }},"live":{{ p.live | default: "" | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- assign repo = site.github_username | append: "/" | append: p.name -%}
+{%- assign page_post = project_posts | where: "github", repo | first -%}
+{"name":{{ p.name | jsonify }},"url":{{ "https://github.com/" | append: site.github_username | append: "/" | append: p.name | jsonify }},"description":{{ p.description | jsonify }},"languages":{{ p.languages | jsonify }},"live":{{ p.live | default: "" | jsonify }},"page":{% if page_post %}{{ site.url | append: page_post.url | jsonify }}{% else %}""{% endif %}}{% unless forloop.last %},{% endunless %}
 {%- endfor %}
 ]
