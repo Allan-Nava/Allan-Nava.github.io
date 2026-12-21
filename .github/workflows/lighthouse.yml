@@ -41,9 +41,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+      # Compressed, as GitHub Pages serves it (#210): http-server sends files as they are on
+      # disk, so without this Lighthouse's simulated slow 4G downloaded the home at 65 KB and
+      # the CSS at 87 KB, against 18 KB and 16 KB gzipped on Pages, and the lab LCP was ~1 s
+      # worse than production could ever be. -g serves the .gz next to a file when it exists.
       - name: Serve built site
         run: |
-          npx --yes http-server ./_site -p 8080 --silent &
+          find ./_site -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.json' -o -name '*.svg' -o -name '*.xml' \) -exec gzip -k -9 {} +
+          npx --yes http-server ./_site -p 8080 -g --silent &
           npx --yes wait-on -t 30000 http://localhost:8080/
       - name: Run Lighthouse CI
         id: lhci
