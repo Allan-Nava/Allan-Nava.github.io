@@ -308,17 +308,6 @@
    come Largest Contentful Paint, quindi l'LCP aspettava la fine della cascata (~2 s), e chi
    cattura la pagina (anteprime, screenshot, crawler che fanno rendering) trovava un buco nero.
    Parte gia' leggibile e sale; l'animazione e' un di piu', non la condizione per vedere. */
-@keyframes word-in {
-	from {
-		opacity: 0.35;
-		transform: translateY(0.42em);
-	}
-	to {
-		opacity: 1;
-		transform: none;
-	}
-}
-
 @keyframes lede-in {
 	from {
 		opacity: 0.35;
@@ -343,39 +332,25 @@
 	   "pipelines". */
 	.lede-title .em.rotator {
 		animation: rotate-width 15s var(--ease) infinite,
-			underline-in var(--dur-slow) var(--ease) 1100ms both;
+			underline-in var(--dur-slow) var(--ease) 500ms both;
 	}
 
-	/* Ingresso a cascata dell'apertura. */
+	/* Ingresso dell'apertura: solo kicker e titolo, a blocco (#210). Sottotitolo, bottoni e numeri
+	   sono fermi: il sottotitolo e' l'elemento LCP, e ogni animazione prima dell'LCP e' lavoro del
+	   thread principale che Lighthouse mette in conto. Il titolo non e' piu' spezzato parola per
+	   parola: lo script che avvolgeva le parole in 15 span animati e' stato tolto. */
 	.lede > .lede-kicker,
-	.lede > .lede-title:not(.is-split),
-	.lede > .lede-sub,
-	.lede > .hero-actions,
-	.lede > .hero-stats {
+	.lede > .lede-title {
 		animation: lede-in var(--dur-slow) var(--ease-out) both;
 	}
 
 	.lede > .lede-kicker { animation-delay: 40ms; }
-	.lede > .lede-title:not(.is-split) { animation-delay: 100ms; }
-	/* Ritardi corti (#206): prima erano 1300-1600 ms, e sottotitolo, bottoni e numeri restavano
-	   nascosti finche' il titolo non aveva finito. */
-	.lede > .lede-sub { animation-delay: 160ms; }
-	.lede > .hero-actions { animation-delay: 240ms; }
-	.lede > .hero-stats { animation-delay: 320ms; }
-
-	/* Con il JS il titolo entra parola per parola (le avvolge
-	   _includes/interactions.html, che aggiunge anche `is-split`); senza,
-	   resta la dissolvenza a blocco qui sopra. */
-	.lede-title.is-split .w {
-		display: inline-block;
-		animation: word-in 520ms var(--ease-out) both;
-		animation-delay: calc(var(--wi, 0) * 35ms + 60ms);
-	}
+	.lede > .lede-title { animation-delay: 100ms; }
 
 	/* La sottolineatura delle parole in evidenza si accende quando la cascata
-	   ha finito (15 parole x 35 ms + 60 ms + 520 ms, circa 1,1 s). */
+	   ha finito (il titolo entra in circa 460 ms). */
 	.lede-title .em {
-		animation: underline-in var(--dur-slow) var(--ease) 1100ms both;
+		animation: underline-in var(--dur-slow) var(--ease) 500ms both;
 	}
 
 	/* Parallasse: l'apertura sale e sfuma mentre si scorre. */
