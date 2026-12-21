@@ -10,7 +10,7 @@ Moved out of index.html when the Featured section (#203) started using the same 
             <article class="item" data-tags="{% for t in card.tag %}{{ t | slugify }} {% endfor %}">
                 <a class="url" href="{% if card.externalLink %}{{ card.externalLink }}{% else %}{{ site.url }}{{ card.url }}{% endif %}"{% if card.externalLink %} rel="noopener"{% endif %}>
                     {% if card.image and card.image != "" %}
-                        <span class="thumb thumb-project"><img class="thumb-img" src="{{ card.image }}" alt="" loading="lazy" decoding="async" width="480" height="270"></span>
+                        <span class="thumb thumb-project"><img class="thumb-img" src="{% if card.image_small %}{{ site.url }}{{ card.image_small }}{% else %}{{ card.image }}{% endif %}" alt="" loading="lazy" decoding="async" width="480" height="270"></span>
                     {% else %}
                         <span class="thumb thumb-placeholder ph-{{ card.title | card_palette }}" aria-hidden="true"><span class="mono">{{ card.title | card_initials }}</span></span>
                     {% endif %}

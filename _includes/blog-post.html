@@ -42,6 +42,7 @@ partite a 20 ms): la home passa `lazy=true` e sono tutte lazy.
     <a class="url" href="{{ site.url }}{{ post.url }}">
         {% if post.image and post.image != "" %}
             {%- assign thumb_src = post.thumb | default: post.image -%}
+            {%- if post.image_small and post.thumb == nil %}{% assign thumb_src = site.url | append: post.image_small %}{% endif -%}
             <span class="thumb{% if post.image contains 'ytimg.com' %} thumb-video{% endif %}{% if post.thumb %} thumb-short{% endif %}">
                 {%- if post.thumb_small -%}
                 <img class="thumb-img" src="{{ site.url }}{{ post.thumb_small }}" alt="" {{ thumb_loading }} decoding="async" width="270" height="480">

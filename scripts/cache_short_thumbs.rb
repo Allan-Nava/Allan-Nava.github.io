@@ -26,6 +26,7 @@ require 'yaml'
 require 'date'
 require 'fileutils'
 require 'tmpdir'
+require 'digest'
 
 ROOT = File.expand_path('..', __dir__)
 OUT = File.join(ROOT, 'assets', 'images', 'thumbs')
@@ -87,6 +88,48 @@ ids.each do |id|
     end
   end
 end
+
+# #211: posts whose `image:` is a raster picture on another site (a project's social card, a
+# logo in its repo) get the same 270px copy, named img-<first 12 hex of the URL's SHA-1>-270.webp;
+# _plugins/short_thumbs.rb (external_image?, image_key) sets `image_small` when it exists. Not
+# fatal when one fails: the card keeps the original URL.
+def external_image?(url)
+  url.match?(%r{\Ahttps?://}) && !url.include?('ytimg.com') &&
+    !url.match?(/\.svg(\?|\z)/i) && !url.match?(%r{\Ahttps?://allan-nava\.github\.io/assets/})
+end
+
+images = Dir[File.join(ROOT, '_posts', '*')].sort.filter_map do |path|
+  m = File.read(path, encoding: 'UTF-8').match(/\A---[ \t]*\n(.*?)\n---[ \t]*\n/m)
+  next unless m
+
+  url = (YAML.safe_load(m[1], permitted_classes: [Date, Time]) || {})['image'].to_s
+  url if external_image?(url)
+end.uniq
+
+img_made = 0
+img_failed = []
+images.each do |url|
+  target = File.join(OUT, "img-#{Digest::SHA1.hexdigest(url)[0, 12]}-#{WIDTH}.webp")
+  next if File.exist?(target)
+
+  if DRY
+    puts "would make #{File.basename(target)} from #{url}"
+    img_made += 1
+    next
+  end
+
+  Dir.mktmpdir do |dir|
+    src = File.join(dir, 'source')
+    unless fetch(url, src) == :ok && system('cwebp', '-quiet', '-q', QUALITY.to_s, '-resize', WIDTH.to_s, '0', src, '-o', target)
+      FileUtils.rm_f(target)
+      img_failed << url
+      next
+    end
+    puts "made #{File.basename(target)} (#{File.size(target) / 1024} KB) from #{url}"
+    img_made += 1
+  end
+end
+puts "#{images.size} external card images, #{img_made} #{DRY ? 'to make' : 'made'}, #{img_failed.size} skipped#{img_failed.empty? ? '' : ": #{img_failed.join(', ')}"}"
 
 puts "#{ids.size} vertical thumbnails, #{made} #{DRY ? 'to make' : 'made'}, #{failed.size} failed#{failed.empty? ? '' : ": #{failed.join(', ')}"}"
 puts "#{missing.size} no longer on YouTube (stale `thumb:`, run FULL=1 scripts/sync_youtube_thumbs.rb): #{missing.join(', ')}" unless missing.empty?
