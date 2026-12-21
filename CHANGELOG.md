@@ -30,6 +30,7 @@ nuove pagine, workflow o feature di build, **patch** = fix e ritocchi. Le milest
 
 ### Corretto
 
+- **Home, /blog e /map piu' veloci** (#210, #211) — LCP mobile di Lighthouse: home da 3,21 a 1,35 s, /blog da 3,57 a 2,31 s, /map da 3,99 a 3,03 s. Lighthouse CI serve il sito compresso come Pages; le card dei post in home sono lazy; le immagini di altri siti nelle card hanno una copia WebP da 270 px; Leaflet e' servito dal sito.
 - **Niente doppioni in home** (#208) — "Recent projects" salta i progetti gia' in "Featured projects".
 - **Pulsanti di condivisione** (#207) — LinkedIn riacceso e per primo; il Tweet non finisce piu' con "by @" vuoto; Facebook senza `javascript:`; URL e titoli codificati; tolti Google+ e reddit dal sorgente.
 - **L'apertura della home si vede subito** (#206) — titolo, sottotitolo, bottoni e numeri partivano da opacity 0 e comparivano dopo 1,3-2 s; ora partono leggibili e la cascata dura circa 1,1 s.
