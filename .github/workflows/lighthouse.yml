@@ -38,7 +38,7 @@ jobs:
         env:
           JEKYLL_ENV: production
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '20'
       # Compressed, as GitHub Pages serves it (#210): http-server sends files as they are on
