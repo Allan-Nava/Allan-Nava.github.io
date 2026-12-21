@@ -13,6 +13,7 @@ nuove pagine, workflow o feature di build, **patch** = fix e ritocchi. Le milest
 
 ### Aggiunto
 
+- **Controllo dei progetti in evidenza** (#205) — `scripts/check_featured.rb` in `checks.yml`: ogni voce di `_data/featured.yml` e' un repo pubblico, non archiviato, fuori dalla blocklist della sync, con linguaggi per cui il README del profilo ha un badge.
 - **La pagina progetto dei progetti in evidenza** (#204) — link "Project page" su `/about/` e nel README del profilo, dal campo `page` di `/featured.json`; `validate_posts.rb` fallisce se una voce di `featured.yml` non ha un post progetto. "Recent projects" in home mostra 6 card invece di 5.
 - **Progetti in evidenza in home** (#203) — prima di "Recent projects", i primi sei di `_data/featured.yml` con le card dei loro post progetto; la card e' ora `_includes/project-card.html`.
 - **Un solo elenco di progetti in evidenza** — `_data/featured.yml` alimenta la sezione "Open source" di `/about/` e, tramite `/featured.json`, la tabella "Featured Projects" del README del profilo GitHub, che `update-readme.yml` riscrive ogni 6 ore. Le due vetrine non possono piu' divergere; ora mostrano gli stessi 10 progetti.
