@@ -1,95 +1,13 @@
 # AGENTS.md — allan-nava.github.io
 
-Portfolio/blog personale di Allan Nava (`https://allan-nava.github.io`), costruito con **Jekyll** sul tema [Indigo](https://github.com/sergiokopplin/indigo) e deployato su **GitHub Pages**. Contenuti in `_posts/` (blog post e progetti, ita/eng). Documentazione human-facing in `docs/`.
+Portfolio/blog personale di Allan Nava (`https://allan-nava.github.io`): **Jekyll** sul tema Indigo, pubblicato su **GitHub Pages**.
 
-Questo file definisce le regole operative per gli agent (Copilot, Claude, altri tool AI) quando lavorano in questo repository.
+**Le regole operative stanno in [CLAUDE.md](CLAUDE.md) e valgono per qualsiasi agent** (Copilot, Claude, altri tool AI): leggerlo per intero prima di modificare qualcosa. Contiene il content model, i comandi, le trappole note, il deploy e l'elenco di script, plugin e workflow. Questo file non li ripete: una seconda copia era rimasta indietro di mesi e dava indicazioni sbagliate. Una regola nuova si scrive solo in `CLAUDE.md`.
 
-## Regole di lavoro (SEMPRE)
+Le tre che non ammettono eccezioni, per chi legge solo questo file:
 
 - **MAI `git push`** — lo fa sempre Allan. **Commit solo se richiesto esplicitamente.** MAI `Co-Authored-By` nei commit.
-- **Validare dopo ogni modifica a `_posts/`**: `ruby scripts/validate_posts.rb` (front matter, date, riferimenti asset — no `bundle` richiesto). Gate del workflow `checks.yml` su ogni PR e del deploy.
-- **Verifica link/immagini**: `rake test` (build + html-proofer, segnala 4xx). Non esiste linter né unit test — la validazione è l'html-proofer contro `_site/`.
-- **Nuove feature = CI verde, senza rompere i gate esistenti**: prima di considerare completa una feature far passare i controlli che gireranno in CI — `ruby scripts/validate_posts.rb`, YAML-parse di config/workflow, JSON dei config, `rake test` se tocchi build/template. I gate sono `checks.yml` (validate + build + html-proofer) e `lighthouse.yml` (budget Lighthouse). Se il build locale non è eseguibile (serve Ruby 3.0/bundler), dirlo esplicitamente e lasciare la build a CI.
-- **Documentare SEMPRE** modifiche a build, content model o workflow: allineare i `.md` in `docs/` (getting-started, writing-content, architecture, deployment) senza chiederlo. Ogni cambiamento fattuale va propagato a `docs/`, `_config.yml`, template, script.
-- **Nuovi contenuti** solo come `_posts/YYYY-MM-DD-slug.markdown` con front matter corretto (vedi Content model sotto). `category: blog` -> `/blog`; `category: project` + `projects: true` + `hidden: true` -> `/projects`.
-- **Video**: MAI file `.MOV` nel repo — devono essere **embed YouTube** (vedi trappola Git LFS sotto).
+- **Dopo ogni modifica a `_posts/`**: `ruby scripts/validate_posts.rb`.
+- **Documentare SEMPRE** le modifiche a build, content model o workflow: allineare i `.md` in `docs/` senza chiederlo.
 
-## Content model
-
-Tutto in `_posts/YYYY-MM-DD-slug.markdown`. Il campo front-matter `category` separa i due tipi:
-
-**Blog post** (`category: blog`) — elencato su `/blog`:
-```yaml
----
-title: "Post Title"
-layout: post
-date: 2024-04-27 13:00
-tag:
-- some-tag
-image: ""
-headerImage: false
-description: "Short description"
-category: blog
-author: allan
----
-```
-
-**Progetto** (`category: project`) — elencato su `/projects`, nascosto dal blog:
-```yaml
----
-title: "Project Name"
-layout: post
-date: 2019-01-18 20:30
-tag:
-- javascript
-projects: true       # appare nella pagina projects
-hidden: true         # fuori dalla paginazione blog
-category: project
-author: allan
-externalLink: https://example.com   # opzionale: la pagina projects linka qui
----
-```
-
-Altri flag: `star: true` (evidenzia in listing), `hidden: true` (esclude dal blog). `author` deve corrispondere a una chiave sotto `authors:` in `_config.yml` (oggi solo `allan`).
-
-## Comandi
-
-```bash
-bundle install                 # dipendenze (github-pages, html-proofer, rake)
-bundle exec jekyll serve       # dev server http://localhost:4000
-bundle exec jekyll build       # build in _site/
-rake test                      # build + html-proofer (4xx link/immagini rotte)
-ruby scripts/validate_posts.rb # validazione veloce dei post — no bundle
-```
-
-## Trappole note / regole tecniche
-
-- **Git LFS**: i `.MOV` sotto `assets/video/` sono LFS-tracked e la checkout CI **non** scarica gli oggetti LFS -> i video self-hosted arrivano al sito live come pointer file rotti. Nuovi video = **embed YouTube con la facade `<lite-youtube videoid="…">`** (non `<iframe>`, non file nel repo). Facade: `_includes/youtube-facade.html`.
-- **I `_plugins/` GIRANO**: build full `bundle exec jekyll build` in Actions (non la safe-mode di GH Pages), quindi i plugin custom in `_plugins/` vengono eseguiti (es. `lazy_images.rb`).
-- **Build locale richiede locale UTF-8**: senza `LANG=en_US.UTF-8` il Sass fallisce con `Invalid US-ASCII character`. Toolchain 3.0 via rbenv: `~/.rbenv/versions/3.0.7`.
-- **Nessun branch `main`**: si lavora su `master`. Il deploy parte da push su `master`.
-- **Ruby version**: il workflow `jekyll.yml` builda con **Ruby 3.0** / `JEKYLL_ENV=production`. Deve restare allineata a `Gemfile.lock`.
-- **Paginazione `/blog` attiva** (`paginate: 10`): `jekyll-paginate` v1 conta anche i progetti `hidden`, quindi le pagine vecchie mostrano <10 item (dettaglio in `docs/architecture.md`).
-- **Immagini nei post**: usare **URL relativi** per coerenza (vedi commit recenti).
-- `_includes/style.scss` è l'entry point Sass che importa tutto da `_sass/` (`base/`, `components/`, `pages/`).
-- **Tema SCURO** (`$background: #050505` in `_sass/base/variables.sass`, testo `$alpha` chiaro): attenzione ai colori pensati per sfondo chiaro — `strong` aveva `color:#000` e `code`/`pre` testo chiaro su `background:#fff` → **invisibili**. Verificare sempre il contrasto sul fondo scuro quando si toccano gli stili.
-
-## Deployment
-
-Push su `master` -> GitHub Pages via `.github/workflows/jekyll.yml` (push + cron giornaliero 10:00 UTC + dispatch manuale): build Ruby 3.0 / production, deploy dell'artifact `_site/`, poi job `smoke`: **checkfleet** sonda il sito **live** (target in `checkfleet.yml`) e allega il report Markdown al job summary — `checks.yml` valida `_site` *prima* del deploy, quindi è l'unico controllo su ciò che Pages serve davvero. `uptime.yml` fa girare lo stesso check ogni 10 minuti. `checks.yml` gira `validate_posts.rb` su ogni PR.
-
-## Architettura
-
-- `_config.yml` — identità sito, social, toggle feature (`projects`, `about`, `blog`, `read-time`, `show-tags`, `related`, `show-author`, `animation`, `width`).
-- `_layouts/` — `default.html` (wrapper, estende `compress.html` per minify), `page.html`, `post.html`.
-- `_includes/` — partial condivisi (nav, footer, author, related, analytics, social).
-- Pagine top-level = template Liquid sottili: `index.html`, `blog/index.html`, `projects.html`, `tags.html`, `about.md`, `404.html`.
-- `assets/images/` e `assets/video/` — media dei post; profilo in `assets/images/profile.jpg`.
-
-## Puntatori
-
-- Documentazione: `docs/` — `getting-started.md`, `writing-content.md`, `architecture.md`, `deployment.md`, `ROADMAP.md`.
-- Script: `scripts/validate_posts.rb` (gate PR/deploy), `scripts/sync_youtube.rb`, `scripts/sync_strava.rb`, `scripts/backfill_youtube.rb` (one-shot: backfill intero canale YouTube), `scripts/migrate_youtube_embeds.rb` (one-shot: iframe→facade `<lite-youtube>`).
-- Plugin build-time: `_plugins/lazy_images.rb` (lazy loading immagini). Facade video: `_includes/youtube-facade.html`.
-- Workflow CI: `.github/workflows/` — `jekyll.yml` (deploy), `checks.yml` (validazione PR), `lighthouse.yml` (budget Lighthouse su PR/push, config in `lighthouserc.json`), `youtube-sync.yml` (post automatici ogni 3h), `strava-sync.yml` (post da attività, richiede secret), `uptime.yml` (probe checkfleet sul sito live ogni 10 min, target in `checkfleet.yml`), `bootstrap-milestone.yml` (one-shot issue/milestone).
-- Pagine extra (toggle in `_config.yml`): `map.html` (`/map`, post con `lat`/`lng`), `fitness.html` (`/fitness`, dati in `_data/workouts.yml`), `gear.md` (`/gear`).
+Il perché del progetto è in [intent.md](intent.md), la documentazione per le persone in `docs/`.
