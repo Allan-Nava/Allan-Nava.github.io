@@ -2,7 +2,7 @@
 title: "Go-DDD-Scaffold"
 layout: post
 date: 2022-10-14 15:25
-updated: 2026-11-06
+updated: 2026-12-23
 tag:
 - go
 - cli
@@ -24,6 +24,6 @@ Generate scaffold domain driven design project layout for Go.
 - **Owner**: [Allan-Nava](https://github.com/Allan-Nava)
 - **Linguaggio**: Go
 - **Stars**: 4
-- **Ultimo push**: 2026-11-06
+- **Ultimo push**: 2026-12-23
 
 [Repo su GitHub →](https://github.com/Allan-Nava/Go-DDD-Scaffold)

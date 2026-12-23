@@ -2,7 +2,7 @@
 title: "agent-ledger"
 layout: post
 date: 2026-10-10 17:47
-updated: 2026-10-10
+updated: 2026-12-23
 tag:
 - javascript
 - claude-code
@@ -23,6 +23,6 @@ What each coding-agent task cost, read off Claude Code's own transcripts — per
 
 - **Owner**: [Allan-Nava](https://github.com/Allan-Nava)
 - **Linguaggio**: JavaScript
-- **Ultimo push**: 2026-10-10
+- **Ultimo push**: 2026-12-23
 
 [Repo su GitHub →](https://github.com/Allan-Nava/agent-ledger)

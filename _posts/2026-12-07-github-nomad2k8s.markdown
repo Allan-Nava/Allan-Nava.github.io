@@ -2,7 +2,7 @@
 title: "nomad2k8s"
 layout: post
 date: 2026-12-07 20:39
-updated: 2026-12-08
+updated: 2026-12-23
 tag:
 - go
 - devops
@@ -23,6 +23,6 @@ Turn a Nomad job into Kubernetes manifests, and say what did not translate. One 
 
 - **Owner**: [Allan-Nava](https://github.com/Allan-Nava)
 - **Linguaggio**: Go
-- **Ultimo push**: 2026-12-08
+- **Ultimo push**: 2026-12-23
 
 [Repo su GitHub →](https://github.com/Allan-Nava/nomad2k8s)

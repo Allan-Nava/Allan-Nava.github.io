@@ -8,7 +8,7 @@ skills:
     repos:
     - name: checkfleet
       url: https://github.com/Allan-Nava/checkfleet
-      pushed: '2026-10-21'
+      pushed: '2026-12-23'
     - name: ansible-poc
       url: https://github.com/Allan-Nava/ansible-poc
       pushed: '2026-07-29'
@@ -22,7 +22,7 @@ skills:
     repos:
     - name: homebrew-tap
       url: https://github.com/Allan-Nava/homebrew-tap
-      pushed: '2026-12-08'
+      pushed: '2026-12-23'
     - name: kong-gateway
       url: https://github.com/HiWay-Media/kong-gateway
       pushed: '2026-11-23'
@@ -67,6 +67,9 @@ skills:
     curated: true
     where: projects
     repos:
+    - name: agent-ledger
+      url: https://github.com/Allan-Nava/agent-ledger
+      pushed: '2026-12-23'
     - name: qrspi
       url: https://github.com/Allan-Nava/qrspi
       pushed: '2026-11-19'
@@ -76,9 +79,6 @@ skills:
     - name: transcriptmeter
       url: https://github.com/Allan-Nava/transcriptmeter
       pushed: '2026-11-01'
-    - name: agent-ledger
-      url: https://github.com/Allan-Nava/agent-ledger
-      pushed: '2026-10-10'
     - name: trimhook
       url: https://github.com/Allan-Nava/trimhook
       pushed: '2026-10-03'
@@ -95,7 +95,7 @@ skills:
     repos:
     - name: checkfleet
       url: https://github.com/Allan-Nava/checkfleet
-      pushed: '2026-10-21'
+      pushed: '2026-12-23'
   Docker:
     group: infrastructure
     curated: true
@@ -156,7 +156,7 @@ skills:
     repos:
     - name: segcheck
       url: https://github.com/Allan-Nava/segcheck
-      pushed: '2026-12-02'
+      pushed: '2026-12-23'
     - name: ladder-bench
       url: https://github.com/Allan-Nava/ladder-bench
       pushed: '2026-08-24'
@@ -178,7 +178,7 @@ skills:
     repos:
     - name: backlogsync
       url: https://github.com/Allan-Nava/backlogsync
-      pushed: '2026-11-24'
+      pushed: '2026-12-23'
     - name: Docker-FFmpeg-Nvenc
       url: https://github.com/Allan-Nava/Docker-FFmpeg-Nvenc
       pushed: '2026-11-19'
@@ -193,36 +193,36 @@ skills:
     curated: true
     where: projects
     repos:
-    - name: cragbook
-      url: https://github.com/Allan-Nava/cragbook
-      pushed: '2026-12-16'
+    - name: whipbench
+      url: https://github.com/Allan-Nava/whipbench
+      pushed: '2026-12-23'
     - name: streamprobe-operator
       url: https://github.com/Allan-Nava/streamprobe-operator
-      pushed: '2026-12-14'
+      pushed: '2026-12-23'
+    - name: segcheck
+      url: https://github.com/Allan-Nava/segcheck
+      pushed: '2026-12-23'
+    - name: pqprobe
+      url: https://github.com/Allan-Nava/pqprobe
+      pushed: '2026-12-23'
+    - name: nomad2k8s
+      url: https://github.com/Allan-Nava/nomad2k8s
+      pushed: '2026-12-23'
+    - name: latencyprobe
+      url: https://github.com/Allan-Nava/latencyprobe
+      pushed: '2026-12-23'
+    - name: cragbook
+      url: https://github.com/Allan-Nava/cragbook
+      pushed: '2026-12-23'
+    - name: checkfleet
+      url: https://github.com/Allan-Nava/checkfleet
+      pushed: '2026-12-23'
+    - name: Go-DDD-Scaffold
+      url: https://github.com/Allan-Nava/Go-DDD-Scaffold
+      pushed: '2026-12-23'
     - name: hwm-go-utils
       url: https://github.com/HiWay-Media/hwm-go-utils
       pushed: '2026-12-13'
-    - name: pqprobe
-      url: https://github.com/Allan-Nava/pqprobe
-      pushed: '2026-12-08'
-    - name: nomad2k8s
-      url: https://github.com/Allan-Nava/nomad2k8s
-      pushed: '2026-12-08'
-    - name: whipbench
-      url: https://github.com/Allan-Nava/whipbench
-      pushed: '2026-12-04'
-    - name: segcheck
-      url: https://github.com/Allan-Nava/segcheck
-      pushed: '2026-12-02'
-    - name: latencyprobe
-      url: https://github.com/Allan-Nava/latencyprobe
-      pushed: '2026-12-02'
-    - name: Go-DDD-Scaffold
-      url: https://github.com/Allan-Nava/Go-DDD-Scaffold
-      pushed: '2026-11-06'
-    - name: checkfleet
-      url: https://github.com/Allan-Nava/checkfleet
-      pushed: '2026-10-21'
     - name: hlsdoctor
       url: https://github.com/HiWay-Media/hlsdoctor
       pushed: '2026-10-02'
@@ -367,7 +367,7 @@ skills:
     repos:
     - name: checkfleet
       url: https://github.com/Allan-Nava/checkfleet
-      pushed: '2026-10-21'
+      pushed: '2026-12-23'
     - name: haproxy-dataplane-go
       url: https://github.com/Allan-Nava/haproxy-dataplane-go
       pushed: '2026-07-18'
@@ -378,10 +378,10 @@ skills:
     repos:
     - name: pqprobe
       url: https://github.com/Allan-Nava/pqprobe
-      pushed: '2026-12-08'
+      pushed: '2026-12-23'
     - name: checkfleet
       url: https://github.com/Allan-Nava/checkfleet
-      pushed: '2026-10-21'
+      pushed: '2026-12-23'
     - name: hlsdoctor
       url: https://github.com/HiWay-Media/hlsdoctor
       pushed: '2026-10-02'
@@ -398,13 +398,13 @@ skills:
     repos:
     - name: streamprobe-operator
       url: https://github.com/Allan-Nava/streamprobe-operator
-      pushed: '2026-12-14'
+      pushed: '2026-12-23'
     - name: segcheck
       url: https://github.com/Allan-Nava/segcheck
-      pushed: '2026-12-02'
+      pushed: '2026-12-23'
     - name: latencyprobe
       url: https://github.com/Allan-Nava/latencyprobe
-      pushed: '2026-12-02'
+      pushed: '2026-12-23'
     - name: hlsdoctor
       url: https://github.com/HiWay-Media/hlsdoctor
       pushed: '2026-10-02'
@@ -435,7 +435,10 @@ skills:
     repos: &1
     - name: backlogsync
       url: https://github.com/Allan-Nava/backlogsync
-      pushed: '2026-11-24'
+      pushed: '2026-12-23'
+    - name: agent-ledger
+      url: https://github.com/Allan-Nava/agent-ledger
+      pushed: '2026-12-23'
     - name: qrspi
       url: https://github.com/Allan-Nava/qrspi
       pushed: '2026-11-19'
@@ -451,9 +454,6 @@ skills:
     - name: transcriptmeter
       url: https://github.com/Allan-Nava/transcriptmeter
       pushed: '2026-11-01'
-    - name: agent-ledger
-      url: https://github.com/Allan-Nava/agent-ledger
-      pushed: '2026-10-10'
     - name: disclosegate
       url: https://github.com/Allan-Nava/disclosegate
       pushed: '2026-10-04'
@@ -473,7 +473,7 @@ skills:
     repos: &3
     - name: checkfleet
       url: https://github.com/Allan-Nava/checkfleet
-      pushed: '2026-10-21'
+      pushed: '2026-12-23'
     - name: KafkaJS-WS
       url: https://github.com/Allan-Nava/KafkaJS-WS
       pushed: '2026-08-31'
@@ -516,15 +516,15 @@ skills:
     curated: true
     where: projects
     repos:
+    - name: streamprobe-operator
+      url: https://github.com/Allan-Nava/streamprobe-operator
+      pushed: '2026-12-23'
+    - name: nomad2k8s
+      url: https://github.com/Allan-Nava/nomad2k8s
+      pushed: '2026-12-23'
     - name: cragcast
       url: https://github.com/Allan-Nava/cragcast
       pushed: '2026-12-23'
-    - name: streamprobe-operator
-      url: https://github.com/Allan-Nava/streamprobe-operator
-      pushed: '2026-12-14'
-    - name: nomad2k8s
-      url: https://github.com/Allan-Nava/nomad2k8s
-      pushed: '2026-12-08'
   NATS JetStream:
     group: data
     curated: true
@@ -532,7 +532,7 @@ skills:
     repos:
     - name: checkfleet
       url: https://github.com/Allan-Nava/checkfleet
-      pushed: '2026-10-21'
+      pushed: '2026-12-23'
   Nomad:
     group: infrastructure
     curated: true
@@ -540,7 +540,7 @@ skills:
     repos:
     - name: nomad2k8s
       url: https://github.com/Allan-Nava/nomad2k8s
-      pushed: '2026-12-08'
+      pushed: '2026-12-23'
     - name: nomad-lens
       url: https://github.com/Allan-Nava/nomad-lens
       pushed: '2026-10-15'
@@ -554,13 +554,13 @@ skills:
     repos:
     - name: whipbench
       url: https://github.com/Allan-Nava/whipbench
-      pushed: '2026-12-04'
+      pushed: '2026-12-23'
     - name: segcheck
       url: https://github.com/Allan-Nava/segcheck
-      pushed: '2026-12-02'
+      pushed: '2026-12-23'
     - name: latencyprobe
       url: https://github.com/Allan-Nava/latencyprobe
-      pushed: '2026-12-02'
+      pushed: '2026-12-23'
     - name: Docker-FFmpeg-Nvenc
       url: https://github.com/Allan-Nava/Docker-FFmpeg-Nvenc
       pushed: '2026-11-19'
@@ -615,10 +615,10 @@ skills:
       pushed: '2026-12-23'
     - name: cragbook
       url: https://github.com/Allan-Nava/cragbook
-      pushed: '2026-12-16'
+      pushed: '2026-12-23'
     - name: checkfleet
       url: https://github.com/Allan-Nava/checkfleet
-      pushed: '2026-10-21'
+      pushed: '2026-12-23'
   Prometheus and Grafana:
     group: reliability
     curated: true
@@ -626,10 +626,10 @@ skills:
     repos:
     - name: streamprobe-operator
       url: https://github.com/Allan-Nava/streamprobe-operator
-      pushed: '2026-12-14'
+      pushed: '2026-12-23'
     - name: checkfleet
       url: https://github.com/Allan-Nava/checkfleet
-      pushed: '2026-10-21'
+      pushed: '2026-12-23'
     - name: gpuledger
       url: https://github.com/HiWay-Media/gpuledger
       pushed: '2026-09-28'
@@ -697,7 +697,7 @@ skills:
     repos:
     - name: pqprobe
       url: https://github.com/Allan-Nava/pqprobe
-      pushed: '2026-12-08'
+      pushed: '2026-12-23'
   Traefik:
     group: infrastructure
     curated: true
@@ -711,12 +711,12 @@ skills:
     curated: true
     where: projects
     repos:
+    - name: cragbook
+      url: https://github.com/Allan-Nava/cragbook
+      pushed: '2026-12-23'
     - name: compress-nodejs
       url: https://github.com/HiWay-Media/compress-nodejs
       pushed: '2026-12-23'
-    - name: cragbook
-      url: https://github.com/Allan-Nava/cragbook
-      pushed: '2026-12-16'
     - name: hls-lens
       url: https://github.com/Allan-Nava/hls-lens
       pushed: '2026-11-05'
@@ -771,7 +771,7 @@ groups:
   languages:
   - name: JavaScript
     where: projects
-    detail: 'In my public repositories: backlogsync, qrspi, stalecheck and 8 more'
+    detail: 'In my public repositories: backlogsync, agent-ledger, qrspi and 8 more'
     repos: *1
   - name: Rust
     where: projects
