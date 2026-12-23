@@ -2,7 +2,7 @@
 VideoObject JSON-LD for a post that embeds a YouTube video (page.video_id, set by
 _plugins/seo.rb): what Google needs to show the post in its video results. The values are
 jsonify'd, then every ":" becomes "\u003a" — valid JSON, and jemoji never sees a
-`:shortcode:` in the script (CLAUDE.md, "jemoji entra anche negli script"). The post's own
+`:shortcode:` in the script (.claude/rules/html-js.md, "jemoji entra anche negli script"). The post's own
 BlogPosting stays as jekyll-seo-tag writes it.
 {%- endcomment -%}
 {%- if page.video_id -%}

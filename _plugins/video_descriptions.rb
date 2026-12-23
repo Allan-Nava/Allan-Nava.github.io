@@ -6,7 +6,7 @@
 # ricerca non avevano niente da mostrare.
 #
 # Qui la si compone, a build time, da quello che il post ha: titolo, autore, data di
-# pubblicazione e se il video e' verticale (`thumb:` = oardefault.jpg, vedi CLAUDE.md
+# pubblicazione e se il video e' verticale (`thumb:` = oardefault.jpg, vedi .claude/rules/script.md
 # "Anteprime YouTube"). Non e' il boilerplate tolto in v2.7 (#162), che ripeteva solo il
 # titolo: questa dice anche chi, quando e che tipo di video, ed e' diversa per ogni post.
 #   "Dips 55kg: a short video Allan Nava published on YouTube on 9 January 2025."

@@ -187,7 +187,7 @@ Cards are named after the **post filename, date included** — not the permalink
 
 That is the half of the job that lives in the repo. **The other half does not**: the link back *from* each profile to `https://allan-nava.github.io/` (GitHub's "Website" field, the LinkedIn contact info, the YouTube channel's About tab) has to be set on those sites. As of writing, the GitHub profile's website field points at LinkedIn, not at this site.
 
-> The JSON-LD is written with **a space after every colon** on purpose. `jemoji` also runs inside `<script>` tags, and a single `:word:` sequence in the document makes it re-parse and rewrite the whole HTML (see the `/map` incident in `CLAUDE.md`). A space after the colon means no shortcode pattern can ever match.
+> The JSON-LD is written with **a space after every colon** on purpose. `jemoji` also runs inside `<script>` tags, and a single `:word:` sequence in the document makes it re-parse and rewrite the whole HTML (see the `/map` incident in `.claude/rules/html-js.md`). A space after the colon means no shortcode pattern can ever match.
 
 **Search Console.** `google_site_verification` in `_config.yml` holds the token of the `https://allan-nava.github.io/` URL-prefix property; `jekyll-seo-tag` turns it into `<meta name="google-site-verification">` on **every** page (387 of them), which is why the layout must never print one by hand. Only the `content` value belongs in the config, not the whole tag.
 
