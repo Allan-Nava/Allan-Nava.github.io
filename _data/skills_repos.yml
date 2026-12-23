@@ -711,6 +711,9 @@ skills:
     curated: true
     where: projects
     repos:
+    - name: compress-nodejs
+      url: https://github.com/HiWay-Media/compress-nodejs
+      pushed: '2026-12-23'
     - name: cragbook
       url: https://github.com/Allan-Nava/cragbook
       pushed: '2026-12-16'
@@ -735,9 +738,6 @@ skills:
     - name: NextCMS
       url: https://github.com/Allan-Nava/NextCMS
       pushed: '2026-09-20'
-    - name: compress-nodejs
-      url: https://github.com/HiWay-Media/compress-nodejs
-      pushed: '2026-09-14'
     - name: KafkaJS-WS
       url: https://github.com/Allan-Nava/KafkaJS-WS
       pushed: '2026-08-31'
