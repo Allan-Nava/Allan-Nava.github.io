@@ -1,8 +1,7 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# Checks _data/featured.yml (#205), the one list behind /about/, the home's Featured projects and
-# the GitHub profile README. Each entry must be:
+# Checks _data/featured.yml (#205), the one list behind /about/ and the GitHub profile README. Each entry must be:
 #   - a repo that exists on GitHub, public and not archived (one API call per entry);
 #   - outside the `exclude` blocklist of _data/github_sync.yml, which holds the repos that are not
 #     Allan's to show;

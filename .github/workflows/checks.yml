@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v7
       - name: Validate posts front matter and asset references
         run: ruby scripts/validate_posts.rb
-      # _data/featured.yml feeds /about/, the home and the GitHub profile README (#205).
+      # _data/featured.yml feeds /about/ and the GitHub profile README (#205).
       - name: Featured projects are public repos with known badges
         run: ruby scripts/check_featured.rb
         env:
