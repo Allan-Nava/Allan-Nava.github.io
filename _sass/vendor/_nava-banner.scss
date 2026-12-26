@@ -1,4 +1,4 @@
-// GENERATED from nava-ui v0.11.0 (css/components.css, "Banner") by scripts/export-site.mjs.
+// GENERATED from nava-ui v0.11.1 (css/components.css, "Banner") by scripts/export-site.mjs.
 // Do not edit. Every rem × 1.6 for a 10 px rem; reads the --nv-* tokens of the nv-aliases mixin.
 // Comments are in the source, css/components.css.
 
@@ -165,11 +165,16 @@
     animation: nv-banner-breathe 6s ease-in-out infinite alternate;
   }
 
+  
   @supports (animation-timeline: view()) {
+    .nv-banner {
+      view-timeline: --nv-banner;
+    }
+
     .nv-banner__ridges path {
       animation-timing-function: linear;
       animation-fill-mode: both;
-      animation-timeline: view();
+      animation-timeline: --nv-banner;
       animation-range: exit;
     }
 
@@ -188,7 +193,7 @@
     
     .nv-banner__ridges .nv-banner__line {
       animation: nv-banner-draw 2.4s var(--nv-ease) 0.2s forwards, nv-banner-drift-mid linear both;
-      animation-timeline: auto, view();
+      animation-timeline: auto, --nv-banner;
       animation-range: normal, exit;
     }
   }
