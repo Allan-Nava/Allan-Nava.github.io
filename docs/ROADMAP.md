@@ -210,6 +210,11 @@ Undicesimo giro, aperto il 2026-12-26 leggendo i report di Lighthouse a mileston
 - [ ] **/fitness in inglese e /gear completa** (#215) — `/fitness` in inglese, `/gear` con trekking, arrampicata e postazione; manca lo snowboard.
 - [ ] **Aggiornamenti delle dipendenze** (#216) — sei PR di Dependabot, una alla volta.
 - [ ] **Release v2.7.0 del template** (#217) — l'ultima e' del 2026-11-25.
+
+## v3.5 — Presentazione 2027
+
+Milestone `v3.5` su GitHub, issue create a mano. Tenuta a parte dalla v3.4 per non bloccarne la release.
+
 - [ ] **Aggiornare ruolo e descrizioni** (#218) — revisione di inizio anno.
 
 ## ✅ Fatte
