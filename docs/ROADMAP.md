@@ -202,14 +202,14 @@ Decimo giro, aperto il 2026-12-21 quando il confronto di #206 ha mostrato che i 
 
 Milestone chiusa il 2026-12-26.
 
-## v3.4 — Pronto per il 2027
+## v3.4 — Pronto per il 2027 ✅ (milestone chiusa)
 
 Undicesimo giro, aperto il 2026-12-26 leggendo i report di Lighthouse a milestone v3.3 finita. Milestone `v3.4` su GitHub, issue create a mano.
 
 - [x] **Accessibilita' a 100 obbligatoria in CI** (#214) — mancava solo `/stack/`, a 96: non per i colori, ma perche' le card comparivano in dissolvenza seguendo lo scroll e quelle sul bordo basso restavano semitrasparenti (contrasto 1,9:1). Ora si spostano soltanto (`card-rise` in `motion.scss`). Nove pagine a 100 in tre giri su tre, e `minScore` passa da 0.95 a 1.
-- [ ] **/fitness in inglese e /gear completa** (#215) — `/fitness` in inglese, `/gear` con trekking, arrampicata e postazione; manca lo snowboard.
-- [ ] **Aggiornamenti delle dipendenze** (#216) — sei PR di Dependabot, una alla volta.
-- [ ] **Release v2.7.0 del template** (#217) — l'ultima e' del 2026-11-25.
+- [x] **/fitness in inglese e /gear completa** (#215) — `/fitness` in inglese, `/gear` con trekking, arrampicata e postazione. Lo snowboard resta fuori finche' non ci sono marca e modello (nota in fondo a `gear.md`).
+- [x] **Aggiornamenti delle dipendenze** (#216) — `html-proofer` 5.2, `github-pages` 233 e le actions, che Dependabot ora raggruppa in una PR sola (#219). Lighthouse 13, arrivato con le actions, ha trovato i grafici di `/fitness` senza nome: corretti.
+- [x] **Release v2.7.0 del template** (#217) — sezione del CHANGELOG chiusa e tag `v2.7.0`.
 
 ## v3.5 — Presentazione 2027
 

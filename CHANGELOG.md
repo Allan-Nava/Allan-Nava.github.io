@@ -11,6 +11,8 @@ nuove pagine, workflow o feature di build, **patch** = fix e ritocchi. Le milest
 
 ## [Non rilasciato]
 
+## [2.7.0] — 2026-12-26
+
 ### Aggiunto
 
 - **I numeri di Lighthouse sulla pagina della run** (#209) — tre giri per pagina invece di uno, e una tabella nel job summary con performance, LCP, FCP, TBT, CLS ed elemento LCP.
@@ -27,7 +29,7 @@ nuove pagine, workflow o feature di build, **patch** = fix e ritocchi. Le milest
 - **`/gear` con l'attrezzatura vera** (#215) — nuove sezioni Climbing e Desk, trekking completato; manca Snowboard.
 - **`/fitness` in inglese** (#215) — intro e intestazioni delle tabelle, come il resto delle pagine; i link ai video dicono a uno screen reader esercizio e peso, non solo "▶".
 - **Dependabot raggruppa le PR** (#216) — una per gli aggiornamenti minori dei gem, una per tutte le actions; una major di un gem resta da sola.
-- **Actions alla versione Node 24** — `checkout` v7, `configure-pages` v6, `deploy-pages` v5, `upload-pages-artifact` v5 in tutti i workflow; Renovate spento con `renovate.json`, gli aggiornamenti li fa Dependabot.
+- **Actions alla versione Node 24** — `checkout` v7, `configure-pages` v6, `deploy-pages` v5, `upload-pages-artifact` v5 in tutti i workflow, poi `setup-node` v7, `upload-artifact` v7, `download-artifact` v8, `github-script` v9 e `lighthouse-ci-action` v13 (#216); Renovate spento con `renovate.json`, gli aggiornamenti li fa Dependabot.
 - **/blog/ da 2 MB a mezzo** (#187) — le card dei video verticali usano una copia WebP da 270px dell'anteprima (`scripts/cache_short_thumbs.rb`, `_plugins/short_thumbs.rb`) invece dell'originale di YouTube a 1080x1920; le prime quattro card non sono piu' lazy. Immagini 1.74 MB → 229 KB.
 - **Via jekyll-admin** (#184) — l'interfaccia /admin non la usava nessuno e portava 40 dei 51 alert di Dependabot; aggiornati `activesupport`, `addressable` e `nokogiri`. `rubyzip` e' seguito con `github-pages` 233.
 
@@ -392,7 +394,8 @@ Prima automazione di build e deploy del sito.
 
 Prima versione pubblica del sito sul tema Indigo.
 
-[Non rilasciato]: https://github.com/Allan-Nava/Allan-Nava.github.io/compare/v2.6.0...HEAD
+[Non rilasciato]: https://github.com/Allan-Nava/Allan-Nava.github.io/compare/v2.7.0...HEAD
+[2.7.0]: https://github.com/Allan-Nava/Allan-Nava.github.io/compare/v2.6.0...v2.7.0
 [2.6.0]: https://github.com/Allan-Nava/Allan-Nava.github.io/compare/v2.5.0...v2.6.0
 [2.5.0]: https://github.com/Allan-Nava/Allan-Nava.github.io/compare/v2.4.0...v2.5.0
 [2.4.0]: https://github.com/Allan-Nava/Allan-Nava.github.io/compare/v2.3.0...v2.4.0
