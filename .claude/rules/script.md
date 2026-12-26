@@ -18,6 +18,7 @@ paths:
 ## Elenco
 
 - `scripts/validate_posts.rb` (gate PR/deploy)
+- `scripts/check_inline_js.mjs` (sintassi degli script inline nelle pagine di `_site/`: trova il commento `//` che `compress.html` trasforma in script morto; `node scripts/check_inline_js.mjs _site`, gate in `checks.yml`)
 - `scripts/check_contrast.rb` (contrasto WCAG sui due temi, legge `tokens.scss`)
 - `scripts/optimize_images.rb` (varianti WebP+AVIF responsive, servono `cwebp` e `ffmpeg`; le varianti si committano)
 - `scripts/generate_pwa_icons.rb` (icone PWA da `scripts/pwa_icon.html`, serve Chrome)

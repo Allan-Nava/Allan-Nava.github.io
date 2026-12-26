@@ -15,9 +15,9 @@ permalink: /fitness/
 <table style="width: 100%; border-collapse: collapse; margin-bottom: 2em;">
     <thead>
         <tr>
-            <th style="text-align: left; border-bottom: 1px solid #ddd; padding: 6px 4px;">Data</th>
-            <th style="text-align: right; border-bottom: 1px solid #ddd; padding: 6px 4px;">Peso</th>
-            <th style="text-align: right; border-bottom: 1px solid #ddd; padding: 6px 4px;">Video</th>
+            <th style="text-align: left; border-bottom: 1px solid var(--color-border); padding: 6px 4px;">Data</th>
+            <th style="text-align: right; border-bottom: 1px solid var(--color-border); padding: 6px 4px;">Peso</th>
+            <th style="text-align: right; border-bottom: 1px solid var(--color-border); padding: 6px 4px;">Video</th>
         </tr>
     </thead>
     <tbody>
@@ -40,7 +40,7 @@ permalink: /fitness/
         var records = JSON.parse(el.getAttribute('data-records'))
             .slice()
             .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-        if (records.length < 2) return; // a chart with one point says nothing
+        if (records.length < 2) return; /* a chart with one point says nothing */
 
         var W = 560, H = 180, PAD = 34;
         var times = records.map(function (r) { return new Date(r.date).getTime(); });
@@ -57,12 +57,12 @@ permalink: /fitness/
         var pts = records.map(function (r) {
             return x(new Date(r.date).getTime()) + ',' + y(r.kg);
         });
-        svg += '<polyline fill="none" stroke="#4183c4" stroke-width="2.5" points="' + pts.join(' ') + '"/>';
+        svg += '<polyline fill="none" style="stroke:var(--color-accent)" stroke-width="2.5" points="' + pts.join(' ') + '"/>';
         records.forEach(function (r) {
             var cx = x(new Date(r.date).getTime()), cy = y(r.kg);
-            svg += '<circle cx="' + cx + '" cy="' + cy + '" r="4.5" fill="#4183c4"/>';
+            svg += '<circle cx="' + cx + '" cy="' + cy + '" r="4.5" style="fill:var(--color-accent)"/>';
             svg += '<text x="' + cx + '" y="' + (cy - 12) + '" text-anchor="middle" font-size="12" fill="currentColor">' + r.kg + ' kg</text>';
-            svg += '<text x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.6">' + r.date + '</text>';
+            svg += '<text x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" style="fill:var(--color-fg-muted)">' + r.date + '</text>';
         });
         svg += '</svg>';
         el.innerHTML = svg;

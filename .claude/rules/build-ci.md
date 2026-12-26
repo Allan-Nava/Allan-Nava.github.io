@@ -24,7 +24,7 @@ Push su `master` → GitHub Pages via `.github/workflows/jekyll.yml` (push + cro
 ## Workflow
 
 - `jekyll.yml` (deploy)
-- `checks.yml` (validazione PR)
+- `checks.yml` (validazione PR; dopo il build anche `scripts/check_inline_js.mjs`)
 - `lighthouse.yml` (budget Lighthouse su PR/push, config in `lighthouserc.json`)
 - `youtube-sync.yml` (post automatici ogni 30 minuti, dalla playlist dei caricamenti: 1 unità di quota invece delle 100 di `search.list`, e il video c'è subito)
 - `strava-sync.yml` (post da attività, richiede secret)

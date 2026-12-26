@@ -346,7 +346,9 @@ Di qui le contromisure:
                 } else {
                     var area = L.latLngBounds(c.places.map(function (p) { return p.latlng; }));
                     label = posts + ' posts in ' + c.places.length + ' places nearby: zoom in';
-                    marker = L.marker(area.getCenter(), { icon: icon(posts, true), title: label, riseOnHover: true, zIndexOffset: 1000 })
+                    /* Sul luogo che fa da ancora, non al centro dell'area: le ancore
+                       distano almeno NEAR, i centri no, e un gruppo copriva i vicini. */
+                    marker = L.marker(first.latlng, { icon: icon(posts, true), title: label, riseOnHover: true, zIndexOffset: 1000 })
                         .on('click', function (e) {
                             /* Dopo lo zoom i marker si ridisegnano e quello col
                                focus sparisce: da tastiera il focus va alla mappa. */

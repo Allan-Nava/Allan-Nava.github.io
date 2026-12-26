@@ -29,6 +29,10 @@ nuove pagine, workflow o feature di build, **patch** = fix e ritocchi. Le milest
 
 ### Corretto
 
+- **I grafici di /fitness non comparivano** — un commento `//` nello script inline, che `compress.html` unisce su una riga sola, commentava tutto il resto. Ora e' `/* */`, i colori vengono dai token e `scripts/check_inline_js.mjs` in `checks.yml` controlla la sintassi degli script inline di ogni pagina.
+- **I gruppi della mappa non coprono piu' i marker vicini** — un gruppo stava al centro della sua area, che poteva cadere sopra un altro marker; ora sta sul luogo che gli fa da ancora, ad almeno 40 px dagli altri.
+- **Una foto profilo sola** (#212) — `/about/`, nav e JSON-LD usano `profile.jpg`, 384x384 e 8 KB; via `profile_old.jpg` (439 KB) e le sue sei varianti.
+- **Conteggi leggibili nei filtri e nei tag** — su /projects, /stack e /tags i numeri erano al 70% di opacita': contrasto fino a 3,4:1 contro i 4,5:1 richiesti. Tolta l'opacita', usano il colore pieno del token.
 - **Home, /blog e /map piu' veloci** (#210, #211) — LCP mobile di Lighthouse: home da 3,21 a 1,35 s, /blog da 3,57 a 2,31 s, /map da 3,99 a 3,03 s. Lighthouse CI serve il sito compresso come Pages; le card dei post in home sono lazy; le immagini di altri siti nelle card hanno una copia WebP da 270 px; Leaflet e' servito dal sito.
 - **Pulsanti di condivisione** (#207) — LinkedIn riacceso e per primo; il Tweet non finisce piu' con "by @" vuoto; Facebook senza `javascript:`; URL e titoli codificati; tolti Google+ e reddit dal sorgente.
 - **L'apertura della home si vede subito** (#206) — titolo, sottotitolo, bottoni e numeri partivano da opacity 0 e comparivano dopo 1,3-2 s; ora partono leggibili e la cascata dura circa 1,1 s.

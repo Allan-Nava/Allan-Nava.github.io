@@ -21,7 +21,7 @@ fact changes here, in _includes/schema-person.html (jobTitle, worksFor, knowsAbo
 {%- endcomment -%}
 
 <header class="nv-profile">
-  <img class="nv-profile__photo" src="{{ site.url }}/assets/images/profile_old.jpg" width="128" height="128" alt="">
+  <img class="nv-profile__photo" src="{{ site.url }}/{{ site.picture }}" width="128" height="128" alt="">
   <div>
     <h1 class="nv-profile__name">Allan Nava</h1>
     <p class="nv-profile__role">Software &amp; DevOps engineer · Milan</p>
