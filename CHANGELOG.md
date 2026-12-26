@@ -23,6 +23,7 @@ nuove pagine, workflow o feature di build, **patch** = fix e ritocchi. Le milest
 
 ### Modificato
 
+- **`/gear` con l'attrezzatura vera** (#215) — nuove sezioni Climbing e Desk, trekking completato; manca Snowboard.
 - **`/fitness` in inglese** (#215) — intro e intestazioni delle tabelle, come il resto delle pagine; i link ai video dicono a uno screen reader esercizio e peso, non solo "▶".
 - **Dependabot raggruppa le PR** (#216) — una per gli aggiornamenti minori dei gem, una per tutte le actions; una major di un gem resta da sola.
 - **Actions alla versione Node 24** — `checkout` v7, `configure-pages` v6, `deploy-pages` v5, `upload-pages-artifact` v5 in tutti i workflow; Renovate spento con `renovate.json`, gli aggiornamenti li fa Dependabot.
