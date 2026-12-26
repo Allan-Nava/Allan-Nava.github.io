@@ -82,6 +82,14 @@
 	}
 }
 
+/* Allo scroll si muove solo la posizione, mai l'opacita' (#214): il punto dell'animazione lo
+   decide lo scroll, quindi una card ferma sul bordo basso dello schermo restava a meta'
+   dissolvenza, con il testo sotto il contrasto minimo (1,9:1 su /stack). */
+@keyframes card-rise {
+	from { transform: translateY(14px); }
+	to { transform: none; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
 	@supports (animation-timeline: view()) {
 		/* Solo le card di blog e progetti: su /tags le righe sono migliaia
@@ -91,14 +99,14 @@
 		.projects > .list > .item,
 		.home-section .list > .item,
 		.nv-bento > .nv-tile {
-			animation: card-in linear both;
+			animation: card-rise linear both;
 			animation-timeline: view();
 			animation-range: entry 0% entry 65%;
 		}
 	}
 }
 
-// Riapparizione dopo un filtro (#108): stesso movimento, questa volta a tempo.
+// Riapparizione dopo un filtro (#108): a tempo, e qui con la dissolvenza.
 @media (prefers-reduced-motion: no-preference) {
 	.is-filtered-in {
 		animation: card-in var(--dur) var(--ease-out) both;

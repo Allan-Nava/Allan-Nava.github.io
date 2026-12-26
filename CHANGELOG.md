@@ -29,6 +29,7 @@ nuove pagine, workflow o feature di build, **patch** = fix e ritocchi. Le milest
 
 ### Corretto
 
+- **Le card non restano piu' a meta' dissolvenza** (#214) — allo scroll le card di home, /blog, /projects e /stack si spostano soltanto: prima quelle ferme sul bordo basso dello schermo avevano il testo semitrasparente. Il gate di accessibilita' di Lighthouse passa da 95 a 100.
 - **I grafici di /fitness non comparivano** — un commento `//` nello script inline, che `compress.html` unisce su una riga sola, commentava tutto il resto. Ora e' `/* */`, i colori vengono dai token e `scripts/check_inline_js.mjs` in `checks.yml` controlla la sintassi degli script inline di ogni pagina.
 - **I gruppi della mappa non coprono piu' i marker vicini** — un gruppo stava al centro della sua area, che poteva cadere sopra un altro marker; ora sta sul luogo che gli fa da ancora, ad almeno 40 px dagli altri.
 - **Una foto profilo sola** (#212) — `/about/`, nav e JSON-LD usano `profile.jpg`, quella con la camicia bianca (315x333, 15 KB); via `profile_old.jpg` (439 KB) e le sue sei varianti.

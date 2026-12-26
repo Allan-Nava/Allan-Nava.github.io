@@ -128,7 +128,7 @@ The build has no `--baseurl`: this is a GitHub user page, so the production base
 | Category | Level | Min score |
 |---|---|---|
 | `seo` | **error** (hard gate) | 0.90 |
-| `accessibility` | **error** (hard gate) | 0.95 |
+| `accessibility` | **error** (hard gate) | 1.00 |
 | `best-practices` | **error** (hard gate) | 0.95 |
 | `performance` | warn | 0.85 |
 
