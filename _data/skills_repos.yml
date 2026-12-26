@@ -433,6 +433,9 @@ skills:
     curated: false
     where: projects
     repos: &1
+    - name: cragcast-alexa
+      url: https://github.com/Allan-Nava/cragcast-alexa
+      pushed: '2026-12-26'
     - name: backlogsync
       url: https://github.com/Allan-Nava/backlogsync
       pushed: '2026-12-23'
@@ -771,7 +774,7 @@ groups:
   languages:
   - name: JavaScript
     where: projects
-    detail: 'In my public repositories: backlogsync, agent-ledger, qrspi and 8 more'
+    detail: 'In my public repositories: cragcast-alexa, backlogsync, agent-ledger and 9 more'
     repos: *1
   - name: Rust
     where: projects
