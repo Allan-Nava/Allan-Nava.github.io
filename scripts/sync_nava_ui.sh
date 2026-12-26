@@ -11,6 +11,8 @@
 # I colori si cambiano nel kit, non qui: si fa un rilascio del kit e si rilancia questo script
 # col tag nuovo. La versione fissata e' scritta nella prima riga della copia
 # ("GENERATED from nava-ui vX.Y.Z"), quindi non c'e' un secondo posto da tenere allineato.
+# `--retry 5`: raw.githubusercontent.com ogni tanto risponde 503, e curl riprova solo sugli errori
+# temporanei; una copia diversa fallisce comunque al primo giro.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -30,7 +32,7 @@ case "${1:-}" in
       exit 1
     fi
     tmp="$(mktemp)"
-    curl -fsSL "$(url "$tag")" -o "$tmp"
+    curl -fsSL --retry 5 "$(url "$tag")" -o "$tmp"
     if ! diff -u "$tmp" "$TARGET"; then
       echo "::error::$TARGET non e' il file di nava-ui $tag: i token si cambiano nel kit, poi scripts/sync_nava_ui.sh <tag>"
       exit 1
@@ -38,7 +40,7 @@ case "${1:-}" in
     echo "ok: $TARGET = nava-ui $tag"
     for part in $PARTS; do
       file="_sass/vendor/_nava-$part.scss"
-      curl -fsSL "$(part_url "$tag" "$part")" -o "$tmp"
+      curl -fsSL --retry 5 "$(part_url "$tag" "$part")" -o "$tmp"
       if ! diff -u "$tmp" "$file"; then
         echo "::error::$file non e' il file di nava-ui $tag: i componenti si cambiano nel kit, poi scripts/sync_nava_ui.sh <tag>"
         exit 1
@@ -47,10 +49,10 @@ case "${1:-}" in
     done
     ;;
   v[0-9]*)
-    curl -fsSL "$(url "$1")" -o "$TARGET"
+    curl -fsSL --retry 5 "$(url "$1")" -o "$TARGET"
     head -1 "$TARGET"
     for part in $PARTS; do
-      curl -fsSL "$(part_url "$1" "$part")" -o "_sass/vendor/_nava-$part.scss"
+      curl -fsSL --retry 5 "$(part_url "$1" "$part")" -o "_sass/vendor/_nava-$part.scss"
       echo "_sass/vendor/_nava-$part.scss"
     done
     echo "aggiornato $TARGET a nava-ui $1"
