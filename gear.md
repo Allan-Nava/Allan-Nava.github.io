@@ -13,6 +13,7 @@ a post or a video about one, it's linked.
 
 - **Salomon XT Pathway** — trail and hike shoes
   ([unboxing]({{ site.url }}/blog/2024/04/23/allan-nava-unboxing-salomon-xt-pathway.html))
+- **Salomon XT-6 GORE-TEX** — trail shoes, the waterproof version
 - **The North Face Verto GORE-TEX** — mid-height mountaineering boots, Vibram sole
 - **The North Face Valley View** — waterproof shell, the outer layer for wind and rain
 - **The North Face Phantom 38** — 38-litre backpack, about 950 g
