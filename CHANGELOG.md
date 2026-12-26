@@ -23,6 +23,8 @@ nuove pagine, workflow o feature di build, **patch** = fix e ritocchi. Le milest
 
 ### Modificato
 
+- **`/fitness` in inglese** (#215) — intro e intestazioni delle tabelle, come il resto delle pagine; i link ai video dicono a uno screen reader esercizio e peso, non solo "▶".
+- **Dependabot raggruppa le PR** (#216) — una per gli aggiornamenti minori dei gem, una per tutte le actions; una major di un gem resta da sola.
 - **Actions alla versione Node 24** — `checkout` v7, `configure-pages` v6, `deploy-pages` v5, `upload-pages-artifact` v5 in tutti i workflow; Renovate spento con `renovate.json`, gli aggiornamenti li fa Dependabot.
 - **/blog/ da 2 MB a mezzo** (#187) — le card dei video verticali usano una copia WebP da 270px dell'anteprima (`scripts/cache_short_thumbs.rb`, `_plugins/short_thumbs.rb`) invece dell'originale di YouTube a 1080x1920; le prime quattro card non sono piu' lazy. Immagini 1.74 MB → 229 KB.
 - **Via jekyll-admin** (#184) — l'interfaccia /admin non la usava nessuno e portava 40 dei 51 alert di Dependabot; aggiornati `activesupport`, `addressable` e `nokogiri`. Resta `rubyzip`, bloccato da `github-pages`.

@@ -5,7 +5,7 @@ description: "Training log and personal records: weighted dips, pull-ups, bench 
 permalink: /fitness/
 ---
 
-<p>I miei personal record in palestra, aggiornati a ogni PR (dati in <code>_data/workouts.yml</code>).</p>
+<p>My personal records in the gym, updated every time one falls. Each links to its video, when there is one.</p>
 
 {% for group in site.data.workouts %}
 <h2>{{ group.exercise }}</h2>
@@ -15,8 +15,8 @@ permalink: /fitness/
 <table style="width: 100%; border-collapse: collapse; margin-bottom: 2em;">
     <thead>
         <tr>
-            <th style="text-align: left; border-bottom: 1px solid var(--color-border); padding: 6px 4px;">Data</th>
-            <th style="text-align: right; border-bottom: 1px solid var(--color-border); padding: 6px 4px;">Peso</th>
+            <th style="text-align: left; border-bottom: 1px solid var(--color-border); padding: 6px 4px;">Date</th>
+            <th style="text-align: right; border-bottom: 1px solid var(--color-border); padding: 6px 4px;">Weight</th>
             <th style="text-align: right; border-bottom: 1px solid var(--color-border); padding: 6px 4px;">Video</th>
         </tr>
     </thead>
@@ -27,7 +27,7 @@ permalink: /fitness/
             <td style="padding: 6px 4px;">{{ rec.date | date: "%d %b %Y" }}</td>
             <td style="text-align: right; padding: 6px 4px;"><strong>{{ rec.kg }} kg</strong></td>
             <td style="text-align: right; padding: 6px 4px;">
-                {% if rec.post %}<a href="{{ site.url }}{{ rec.post }}">▶︎</a>{% else %}—{% endif %}
+                {% if rec.post %}<a href="{{ site.url }}{{ rec.post }}" aria-label="Video: {{ group.exercise }}, {{ rec.kg }} kg">▶︎</a>{% else %}—{% endif %}
             </td>
         </tr>
         {% endfor %}

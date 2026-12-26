@@ -5,7 +5,15 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # One PR for the small updates; a major version keeps its own, to be read alone.
+    groups:
+      gems:
+        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    # The actions are few and the checks try them all: one PR.
+    groups:
+      actions:
+        patterns: ["*"]

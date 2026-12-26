@@ -332,4 +332,4 @@ Video embeds use a lightweight facade instead of a raw `<iframe>`: posts contain
 
 ## Dependency automation
 
-**Dependabot** (`.github/dependabot.yml`) opens weekly PRs for Ruby gems (`bundler`) and GitHub Actions versions.
+**Dependabot** (`.github/dependabot.yml`) opens weekly PRs for Ruby gems (`bundler`) and GitHub Actions versions, grouped: one PR for the minor and patch gems, one for all the actions; a major version of a gem has its own.
