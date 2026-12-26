@@ -91,10 +91,9 @@ jobs:
               ds.sort(key=lambda d: d["audits"]["largest-contentful-paint"]["numericValue"])
               d = ds[len(ds) // 2]
               a = d["audits"]
-              try:
-                  el = a["largest-contentful-paint-element"]["details"]["items"][0]["items"][0]["node"]["selector"].split(" > ")[-1]
-              except (KeyError, IndexError):
-                  el = ""
+              # Lighthouse 13 names the element in the LCP breakdown insight, as a "node" item.
+              items = (a.get("lcp-breakdown-insight", {}).get("details") or {}).get("items", [])
+              el = next((i["selector"].split(" > ")[-1] for i in items if i.get("type") == "node"), "")
               rows.append(f"| `{path}` | {d['categories']['performance']['score'] * 100:.0f} "
                           f"| {a['largest-contentful-paint']['numericValue'] / 1000:.2f} s "
                           f"| {a['first-contentful-paint']['numericValue'] / 1000:.2f} s "

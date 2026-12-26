@@ -33,6 +33,7 @@ nuove pagine, workflow o feature di build, **patch** = fix e ritocchi. Le milest
 
 ### Corretto
 
+- **I grafici di /fitness hanno un nome** — esercizio, primo e ultimo record in `aria-label`: prima uno screen reader trovava un'immagine senza nome. L'ha visto Lighthouse 13, arrivato con l'aggiornamento delle actions; la tabella nel job summary legge l'elemento LCP dal suo nuovo formato.
 - **Le card non restano piu' a meta' dissolvenza** (#214) — allo scroll le card di home, /blog, /projects e /stack si spostano soltanto: prima quelle ferme sul bordo basso dello schermo avevano il testo semitrasparente. Il gate di accessibilita' di Lighthouse passa da 95 a 100.
 - **I grafici di /fitness non comparivano** — un commento `//` nello script inline, che `compress.html` unisce su una riga sola, commentava tutto il resto. Ora e' `/* */`, i colori vengono dai token e `scripts/check_inline_js.mjs` in `checks.yml` controlla la sintassi degli script inline di ogni pagina.
 - **I gruppi della mappa non coprono piu' i marker vicini** — un gruppo stava al centro della sua area, che poteva cadere sopra un altro marker; ora sta sul luogo che gli fa da ancora, ad almeno 40 px dagli altri.

@@ -10,7 +10,7 @@ permalink: /fitness/
 {% for group in site.data.workouts %}
 <h2>{{ group.exercise }}</h2>
 
-<div class="pr-chart" data-records='{{ group.records | jsonify }}' style="margin: 0.5em 0 1em 0;"></div>
+<div class="pr-chart" data-exercise="{{ group.exercise | escape }}" data-records='{{ group.records | jsonify }}' style="margin: 0.5em 0 1em 0;"></div>
 
 <table style="width: 100%; border-collapse: collapse; margin-bottom: 2em;">
     <thead>
@@ -66,5 +66,9 @@ permalink: /fitness/
         });
         svg += '</svg>';
         el.innerHTML = svg;
+        /* il nome del grafico per gli screen reader; i singoli record sono nella tabella */
+        var first = records[0], last = records[records.length - 1];
+        el.firstChild.setAttribute('aria-label', el.getAttribute('data-exercise') + ', chart of the records: from '
+            + first.kg + ' kg on ' + first.date + ' to ' + last.kg + ' kg on ' + last.date);
     });
 </script>
