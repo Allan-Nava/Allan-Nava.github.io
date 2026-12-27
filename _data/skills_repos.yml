@@ -435,7 +435,7 @@ skills:
     repos: &1
     - name: cragcast-alexa
       url: https://github.com/Allan-Nava/cragcast-alexa
-      pushed: '2026-12-26'
+      pushed: '2026-12-27'
     - name: backlogsync
       url: https://github.com/Allan-Nava/backlogsync
       pushed: '2026-12-23'

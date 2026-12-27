@@ -2,7 +2,7 @@
 title: "cragcast-alexa"
 layout: post
 date: 2026-12-26 10:10
-updated: 2026-12-26
+updated: 2026-12-27
 tag:
 - javascript
 - alexa-skill
@@ -23,6 +23,6 @@ Alexa skill in Italian: can I climb there tomorrow? Reads cragcast's crag condit
 
 - **Owner**: [Allan-Nava](https://github.com/Allan-Nava)
 - **Linguaggio**: JavaScript
-- **Ultimo push**: 2026-12-26
+- **Ultimo push**: 2026-12-27
 
 [Repo su GitHub →](https://github.com/Allan-Nava/cragcast-alexa)
