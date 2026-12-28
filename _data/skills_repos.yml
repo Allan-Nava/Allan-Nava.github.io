@@ -8,7 +8,7 @@ skills:
     repos:
     - name: checkfleet
       url: https://github.com/Allan-Nava/checkfleet
-      pushed: '2026-12-23'
+      pushed: '2026-12-28'
     - name: ansible-poc
       url: https://github.com/Allan-Nava/ansible-poc
       pushed: '2026-07-29'
@@ -22,7 +22,7 @@ skills:
     repos:
     - name: homebrew-tap
       url: https://github.com/Allan-Nava/homebrew-tap
-      pushed: '2026-12-23'
+      pushed: '2026-12-28'
     - name: kong-gateway
       url: https://github.com/HiWay-Media/kong-gateway
       pushed: '2026-11-23'
@@ -95,7 +95,7 @@ skills:
     repos:
     - name: checkfleet
       url: https://github.com/Allan-Nava/checkfleet
-      pushed: '2026-12-23'
+      pushed: '2026-12-28'
   Docker:
     group: infrastructure
     curated: true
@@ -156,7 +156,7 @@ skills:
     repos:
     - name: segcheck
       url: https://github.com/Allan-Nava/segcheck
-      pushed: '2026-12-23'
+      pushed: '2026-12-28'
     - name: ladder-bench
       url: https://github.com/Allan-Nava/ladder-bench
       pushed: '2026-08-24'
@@ -193,20 +193,23 @@ skills:
     curated: true
     where: projects
     repos:
+    - name: streamprobe-operator
+      url: https://github.com/Allan-Nava/streamprobe-operator
+      pushed: '2026-12-28'
+    - name: segcheck
+      url: https://github.com/Allan-Nava/segcheck
+      pushed: '2026-12-28'
+    - name: pqprobe
+      url: https://github.com/Allan-Nava/pqprobe
+      pushed: '2026-12-28'
+    - name: checkfleet
+      url: https://github.com/Allan-Nava/checkfleet
+      pushed: '2026-12-28'
     - name: Go-DDD-Scaffold
       url: https://github.com/Allan-Nava/Go-DDD-Scaffold
       pushed: '2026-12-25'
     - name: whipbench
       url: https://github.com/Allan-Nava/whipbench
-      pushed: '2026-12-23'
-    - name: streamprobe-operator
-      url: https://github.com/Allan-Nava/streamprobe-operator
-      pushed: '2026-12-23'
-    - name: segcheck
-      url: https://github.com/Allan-Nava/segcheck
-      pushed: '2026-12-23'
-    - name: pqprobe
-      url: https://github.com/Allan-Nava/pqprobe
       pushed: '2026-12-23'
     - name: nomad2k8s
       url: https://github.com/Allan-Nava/nomad2k8s
@@ -216,9 +219,6 @@ skills:
       pushed: '2026-12-23'
     - name: cragbook
       url: https://github.com/Allan-Nava/cragbook
-      pushed: '2026-12-23'
-    - name: checkfleet
-      url: https://github.com/Allan-Nava/checkfleet
       pushed: '2026-12-23'
     - name: hwm-go-utils
       url: https://github.com/HiWay-Media/hwm-go-utils
@@ -367,7 +367,7 @@ skills:
     repos:
     - name: checkfleet
       url: https://github.com/Allan-Nava/checkfleet
-      pushed: '2026-12-23'
+      pushed: '2026-12-28'
     - name: haproxy-dataplane-go
       url: https://github.com/Allan-Nava/haproxy-dataplane-go
       pushed: '2026-07-18'
@@ -378,10 +378,10 @@ skills:
     repos:
     - name: pqprobe
       url: https://github.com/Allan-Nava/pqprobe
-      pushed: '2026-12-23'
+      pushed: '2026-12-28'
     - name: checkfleet
       url: https://github.com/Allan-Nava/checkfleet
-      pushed: '2026-12-23'
+      pushed: '2026-12-28'
     - name: hlsdoctor
       url: https://github.com/HiWay-Media/hlsdoctor
       pushed: '2026-10-02'
@@ -398,10 +398,10 @@ skills:
     repos:
     - name: streamprobe-operator
       url: https://github.com/Allan-Nava/streamprobe-operator
-      pushed: '2026-12-23'
+      pushed: '2026-12-28'
     - name: segcheck
       url: https://github.com/Allan-Nava/segcheck
-      pushed: '2026-12-23'
+      pushed: '2026-12-28'
     - name: latencyprobe
       url: https://github.com/Allan-Nava/latencyprobe
       pushed: '2026-12-23'
@@ -476,7 +476,7 @@ skills:
     repos: &3
     - name: checkfleet
       url: https://github.com/Allan-Nava/checkfleet
-      pushed: '2026-12-23'
+      pushed: '2026-12-28'
     - name: KafkaJS-WS
       url: https://github.com/Allan-Nava/KafkaJS-WS
       pushed: '2026-08-31'
@@ -519,12 +519,12 @@ skills:
     curated: true
     where: projects
     repos:
+    - name: streamprobe-operator
+      url: https://github.com/Allan-Nava/streamprobe-operator
+      pushed: '2026-12-28'
     - name: cragcast
       url: https://github.com/Allan-Nava/cragcast
       pushed: '2026-12-28'
-    - name: streamprobe-operator
-      url: https://github.com/Allan-Nava/streamprobe-operator
-      pushed: '2026-12-23'
     - name: nomad2k8s
       url: https://github.com/Allan-Nava/nomad2k8s
       pushed: '2026-12-23'
@@ -535,7 +535,7 @@ skills:
     repos:
     - name: checkfleet
       url: https://github.com/Allan-Nava/checkfleet
-      pushed: '2026-12-23'
+      pushed: '2026-12-28'
   Nomad:
     group: infrastructure
     curated: true
@@ -555,11 +555,11 @@ skills:
     curated: true
     where: projects
     repos:
-    - name: whipbench
-      url: https://github.com/Allan-Nava/whipbench
-      pushed: '2026-12-23'
     - name: segcheck
       url: https://github.com/Allan-Nava/segcheck
+      pushed: '2026-12-28'
+    - name: whipbench
+      url: https://github.com/Allan-Nava/whipbench
       pushed: '2026-12-23'
     - name: latencyprobe
       url: https://github.com/Allan-Nava/latencyprobe
@@ -616,11 +616,11 @@ skills:
     - name: cragcast
       url: https://github.com/Allan-Nava/cragcast
       pushed: '2026-12-28'
-    - name: cragbook
-      url: https://github.com/Allan-Nava/cragbook
-      pushed: '2026-12-23'
     - name: checkfleet
       url: https://github.com/Allan-Nava/checkfleet
+      pushed: '2026-12-28'
+    - name: cragbook
+      url: https://github.com/Allan-Nava/cragbook
       pushed: '2026-12-23'
   Prometheus and Grafana:
     group: reliability
@@ -629,10 +629,10 @@ skills:
     repos:
     - name: streamprobe-operator
       url: https://github.com/Allan-Nava/streamprobe-operator
-      pushed: '2026-12-23'
+      pushed: '2026-12-28'
     - name: checkfleet
       url: https://github.com/Allan-Nava/checkfleet
-      pushed: '2026-12-23'
+      pushed: '2026-12-28'
     - name: gpuledger
       url: https://github.com/HiWay-Media/gpuledger
       pushed: '2026-09-28'
@@ -700,7 +700,7 @@ skills:
     repos:
     - name: pqprobe
       url: https://github.com/Allan-Nava/pqprobe
-      pushed: '2026-12-23'
+      pushed: '2026-12-28'
   Traefik:
     group: infrastructure
     curated: true
